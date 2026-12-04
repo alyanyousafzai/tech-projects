@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#19241d" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow">
+      <stop stop-color="#21412c" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#090c0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#090c0b"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".55"/>
+  <ellipse cx="920" cy="330" rx="350" ry="300" fill="url(#glow)"/>
+  <rect x="83" y="82" width="52" height="52" rx="8" fill="#101914" stroke="#34483a" stroke-width="2"/>
+  <text x="99" y="116" fill="#eef3ef" font-family="Arial,sans-serif" font-size="21" font-weight="700">AY<tspan fill="#a5e5bb">.</tspan></text>
+  <text x="157" y="115" fill="#b9c7bd" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">ALYAN YOUSAFZAI</text>
+  <text x="84" y="290" fill="#eef3ef" font-family="Arial,sans-serif" font-size="76" font-weight="600" letter-spacing="-5">Ideas. Code.</text>
+  <text x="84" y="382" fill="#a5e5bb" font-family="Arial,sans-serif" font-size="76" font-weight="600" letter-spacing="-5">Solutions.</text>
+  <text x="89" y="447" fill="#a5b1a9" font-family="Arial,sans-serif" font-size="21">Building Digital Solutions. Exploring Technology.</text>
+  <circle cx="920" cy="316" r="133" fill="#0d1711" stroke="#6b9b76" stroke-opacity=".65" stroke-width="2"/>
+  <ellipse cx="920" cy="316" rx="215" ry="104" fill="none" stroke="#54785c" stroke-opacity=".45" stroke-width="2" transform="rotate(-23 920 316)"/>
+  <ellipse cx="920" cy="316" rx="145" ry="212" fill="none" stroke="#54785c" stroke-opacity=".28" stroke-width="2" transform="rotate(46 920 316)"/>
+  <text x="864" y="333" fill="#d8f1df" font-family="monospace" font-size="53" letter-spacing="-7">AY</text>
+  <circle cx="991" cy="377" r="7" fill="#a5e5bb"/>
+  <text x="88" y="557" fill="#839187" font-family="monospace" font-size="13" letter-spacing="2">CYBERSECURITY · WEB DEVELOPMENT · PRODUCTIVITY</text>
+</svg>

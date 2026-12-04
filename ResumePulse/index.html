@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumePulse - Free Instant ATS & Visual Resume Builder</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                screens: {
+                    'xs': '475px',
+                    'sm': '640px',
+                    'md': '768px',
+                    'lg': '1024px',
+                    'xl': '1280px',
+                    '2xl': '1536px',
+                    '3xl': '1800px',
+                },
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f4f4f5',
+                            100: '#e4e4e7',
+                            500: '#3f3f46',
+                            600: '#18181b',
+                            700: '#09090b',
+                        },
+                        obsidian: {
+                            950: '#090a0f',
+                            900: '#111319',
+                            850: '#171922',
+                            800: '#1e212d',
+                            700: '#282c3c',
+                            600: '#383e54',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- html2pdf.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        /* CSS Variables for Dynamic Color Theme */
+        :root {
+            --accent-color: #09090b;
+            --accent-color-light: #f4f4f5;
+            --resume-font: 'Inter', sans-serif;
+            --resume-density-pad: 0.75rem;
+            --resume-density-gap: 0.75rem;
+            --resume-font-size: 14px;
+        }
+
+        /* Printable Paper Styles */
+        .paper-preview {
+            width: 210mm;
+            min-height: 297mm;
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 255, 255, 0.05);
+            background: white;
+            margin: 0 auto;
+            position: relative;
+            transform-origin: top center;
+            transition: transform 0.15s ease-out;
+            color: #1f2937;
+        }
+
+        /* Responsive Preview Container Wrapper */
+        .preview-outer-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* Template Specific Customization inside Preview */
+        .preview-theme-accent {
+            color: var(--accent-color);
+        }
+        .preview-theme-bg {
+            background-color: var(--accent-color);
+        }
+        .preview-theme-border {
+            border-color: var(--accent-color);
+        }
+
+        .resume-content {
+            font-family: var(--resume-font);
+            font-size: var(--resume-font-size);
+            line-height: 1.5;
+            color: #1f2937;
+        }
+
+        .section-block {
+            margin-bottom: var(--resume-density-gap);
+            page-break-inside: avoid;
+        }
+
+        .entry-item {
+            margin-bottom: calc(var(--resume-density-gap) * 0.75);
+            page-break-inside: avoid;
+        }
+
+        /* Dynamic Aspect Ratio Box for Photo */
+        .photo-container {
+            width: 90px;
+            height: 120px; /* 3:4 Aspect Ratio */
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        /* Hide scrollbars for smooth UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Dark Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090a0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #282c3c;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #383e54;
+        }
+
+        /* Media Print Rules */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #resume-preview-container, #resume-preview-container * {
+                visibility: visible;
+            }
+            #resume-preview-container {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 210mm !important;
+                min-height: 297mm !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                transform: scale(1) !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-obsidian-950 text-slate-200 flex flex-col min-h-screen selection:bg-slate-700 selection:text-white">
+
+    <!-- Top Navbar Header -->
+    <header class="bg-obsidian-900/90 backdrop-blur-md border-b border-obsidian-700 sticky top-0 z-40 no-print shadow-md">
+        <div class="max-w-7xl 3xl:max-w-[1700px] mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-14 sm:h-16">
+                <!-- Brand Title -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="bg-white text-black p-1.5 sm:p-2 rounded-lg font-bold text-lg sm:text-xl shadow-sm">
+                        <i class="fa-solid fa-file-contract"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-base sm:text-lg leading-tight text-white flex items-center gap-1.5">
+                            ResumePulse 
+                            <span class="text-[10px] sm:text-xs bg-obsidian-700 text-slate-200 border border-obsidian-600 px-1.5 py-0.5 rounded font-semibold">2026 ATS</span>
+                        </h1>
+                        <p class="hidden xs:block text-[11px] sm:text-xs text-slate-400">Instant Visual & ATS Resume Builder</p>
+                    </div>
+                </div>
+
+                <!-- Action Toolbar -->
+                <div class="flex items-center gap-1.5 sm:gap-3">
+                    <button onclick="loadSampleData()" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-300 bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-700 rounded-lg transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-magic-wand-sparkles text-amber-400"></i> <span class="hidden sm:inline">Sample</span>
+                    </button>
+                    <button onclick="confirmReset()" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium text-red-400 bg-red-950/40 hover:bg-red-900/60 border border-red-900/50 rounded-lg transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-trash-arrow-up"></i> <span class="hidden sm:inline">Reset</span>
+                    </button>
+                    <button onclick="exportPDF()" class="px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-black bg-white hover:bg-slate-200 rounded-lg shadow-sm transition-all flex items-center gap-1.5 sm:gap-2">
+                        <i class="fa-solid fa-download"></i> <span>Download PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- AdSense Top Banner Placement Hook -->
+    <div class="max-w-7xl 3xl:max-w-[1700px] mx-auto w-full px-3 sm:px-6 lg:px-8 pt-3 no-print">
+        <div class="ad-container ad-header bg-obsidian-900/60 border border-dashed border-obsidian-700 rounded-lg p-2 text-center text-xs text-slate-500 min-h-[45px] sm:min-h-[60px] flex items-center justify-center">
+            <span><i class="fa-solid fa-rectangle-ad mr-1"></i> Header Advertisement Banner Space</span>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Switcher Bar (< lg) -->
+    <div class="lg:hidden bg-obsidian-900 border-b border-obsidian-700 px-3 py-2 no-print flex gap-2 sticky top-14 z-30 shadow-sm">
+        <button id="tab-btn-edit" onclick="switchMobileTab('edit')" class="flex-1 py-2 text-center font-medium text-xs sm:text-sm rounded-lg bg-obsidian-800 text-white border border-obsidian-600 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-pen-to-square"></i> <span>1. Edit Content</span>
+        </button>
+        <button id="tab-btn-preview" onclick="switchMobileTab('preview')" class="flex-1 py-2 text-center font-medium text-xs sm:text-sm rounded-lg text-slate-400 hover:bg-obsidian-800/50 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-eye"></i> <span>2. Live Preview</span>
+        </button>
+    </div>
+
+    <!-- Main Content Container: Split View -->
+    <main class="max-w-7xl 3xl:max-w-[1700px] mx-auto w-full px-3 sm:px-6 lg:px-8 py-3 sm:py-6 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
+        
+        <!-- LEFT COLUMN: Dynamic Form Wizard -->
+        <section id="column-form" class="lg:col-span-6 bg-obsidian-900 rounded-xl shadow-lg border border-obsidian-700 overflow-hidden flex flex-col no-print w-full">
+            
+            <!-- Wizard Step Stepper Navigation -->
+            <div class="bg-obsidian-950/70 border-b border-obsidian-700 px-3 py-2.5 overflow-x-auto no-scrollbar">
+                <nav class="flex space-x-1.5 sm:space-x-3 min-w-max">
+                    <button onclick="setWizardStep(1)" id="wizard-tab-1" class="wizard-tab text-xs font-medium px-2.5 py-1.5 rounded-lg text-white bg-obsidian-800 border border-obsidian-600 shadow-sm flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-white text-black flex items-center justify-center text-[10px] font-bold">1</span> Personal
+                    </button>
+                    <button onclick="setWizardStep(2)" id="wizard-tab-2" class="wizard-tab text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-obsidian-700 text-slate-300 flex items-center justify-center text-[10px]">2</span> Experience
+                    </button>
+                    <button onclick="setWizardStep(3)" id="wizard-tab-3" class="wizard-tab text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-obsidian-700 text-slate-300 flex items-center justify-center text-[10px]">3</span> Education
+                    </button>
+                    <button onclick="setWizardStep(4)" id="wizard-tab-4" class="wizard-tab text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-obsidian-700 text-slate-300 flex items-center justify-center text-[10px]">4</span> Skills & Projects
+                    </button>
+                    <button onclick="setWizardStep(5)" id="wizard-tab-5" class="wizard-tab text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-obsidian-700 text-slate-300 flex items-center justify-center text-[10px]">5</span> Layout
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Wizard Step Content Panels -->
+            <div class="p-3.5 sm:p-6 space-y-4 sm:space-y-6 flex-grow">
+                
+                <!-- STEP 1: Personal Details -->
+                <div id="step-panel-1" class="step-panel space-y-4">
+                    <h3 class="text-sm sm:text-base font-semibold text-white border-b border-obsidian-700 pb-2 flex items-center justify-between">
+                        Personal & Contact Details
+                        <span class="text-[11px] text-emerald-400 font-normal flex items-center gap-1"><i class="fa-solid fa-cloud-arrow-up"></i> Auto-saved</span>
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Full Name *</label>
+                            <input type="text" id="input-fullName" oninput="updateResumeData()" placeholder="e.g. Alex Morgan" class="w-full px-3 py-2 bg-obsidian-950 border border-obsidian-700 rounded-lg text-sm text-white placeholder-slate-500 focus:ring-1 focus:ring-slate-400 focus:border-slate-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Professional Title *</label>
+                            <input type="text" id="input-jobTitle" oninput="updateResumeData()" placeholder="e.g. Senior Software Engineer" class="w-full px-3 py-2 bg-obsidian-950 border border-obsidian-700 rounded-lg text-sm text-white placeholder-slate-500 focus:ring-1 focus:ring-slate-400 focus:border-slate-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Email Address *</label>
+                            <input type="email" id="input-email" oninput="updateResumeData()" placeholder="alex.morgan@example.com" class="w-full px-3 py-2 bg-obsidian-950 border border-obsidian-700 rounded-lg text-sm text-white placeholder-slate-500 focus:ring-1 focus:ring-slate-400 focus:border-slate-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Phone Number</label>
+                            <input type="text" id="input-phone" oninput="updateResumeData()" placeholder="+1 (555) 019-2834" class="w-full px-3 py-2 bg-obsidian-950 border border-obsidian-700 rounded-lg text-sm text-white placeholder-slate-500 focus:ring-1 focus:ring-slate-400 focus:border-slate-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Location / Address</label>
+                            <input type="text" id="input-location" oninput="updateResumeData()" placeholder="San Francisco, CA" class="w-full px-3 py-2 bg-obsidian-950 border border-obsidian-700 rounded-lg text-sm text-white placeholder-slate-500 focus:ring-1 focus:ring-slate-400 focus:border-slate-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">LinkedIn URL / Portfolio</label>
+                            <input type="text" id="input-website" oninput="updateResumeData()" placeholder="linkedin.com/in/alexmorgan" class="w-full px-3 py-2 bg-obsidian-950 border border-obsidian-700 rounded-lg text-sm text-white placeholder-slate-500 focus:ring-1 focus:ring-slate-400 focus:border-slate-400 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Professional Summary / Objective</label>
+                        <textarea id="input-summary" rows="3" oninput="updateResumeData()" placeholder="Results-driven professional with 6+ years of experience delivering scalable enterprise software..." class="w-full px-3 py-2 bg-obsidian-950 border border-obsidian-700 rounded-lg text-sm text-white placeholder-slate-500 focus:ring-1 focus:ring-slate-400 focus:border-slate-400 focus:outline-none"></textarea>
+                    </div>
+
+                    <!-- Photo Toggle & Upload -->
+                    <div class="p-3 sm:p-4 bg-obsidian-950 rounded-xl border border-obsidian-700 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs sm:text-sm font-medium text-slate-200">Include Profile Photo?</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="input-togglePhoto" onchange="togglePhotoUpload()" class="sr-only peer">
+                                <div class="w-10 h-5 sm:w-11 sm:h-6 bg-obsidian-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 sm:after:h-5 sm:after:w-5 after:transition-all peer-checked:bg-white"></div>
+                            </label>
+                        </div>
+
+                        <div id="photo-upload-container" class="hidden pt-2 border-t border-obsidian-700">
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Upload Photo (Max 2MB, 3:4 Crop)</label>
+                            <input type="file" id="input-photoFile" accept="image/*" onchange="handlePhotoUpload(event)" class="block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-obsidian-800 file:text-slate-200 hover:file:bg-obsidian-700">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Work Experience -->
+                <div id="step-panel-2" class="step-panel space-y-4 hidden">
+                    <div class="flex items-center justify-between border-b border-obsidian-700 pb-2">
+                        <h3 class="text-sm sm:text-base font-semibold text-white">Work Experience</h3>
+                        <button onclick="addExperienceEntry()" class="px-2.5 py-1.5 text-xs font-medium text-white bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 rounded-lg transition-colors flex items-center gap-1">
+                            <i class="fa-solid fa-plus"></i> Add Position
+                        </button>
+                    </div>
+
+                    <div id="experience-list-container" class="space-y-4">
+                        <!-- Dynamic Experience Items -->
+                    </div>
+                </div>
+
+                <!-- STEP 3: Education -->
+                <div id="step-panel-3" class="step-panel space-y-4 hidden">
+                    <div class="flex items-center justify-between border-b border-obsidian-700 pb-2">
+                        <h3 class="text-sm sm:text-base font-semibold text-white">Education & Qualifications</h3>
+                        <button onclick="addEducationEntry()" class="px-2.5 py-1.5 text-xs font-medium text-white bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 rounded-lg transition-colors flex items-center gap-1">
+                            <i class="fa-solid fa-plus"></i> Add Education
+                        </button>
+                    </div>
+
+                    <div id="education-list-container" class="space-y-4">
+                        <!-- Dynamic Education Items -->
+                    </div>
+                </div>
+
+                <!-- STEP 4: Skills, Projects & Certifications -->
+                <div id="step-panel-4" class="step-panel space-y-5 hidden">
+                    
+                    <!-- Skills Section -->
+                    <div class="space-y-3">
+                        <h3 class="text-sm sm:text-base font-semibold text-white border-b border-obsidian-700 pb-2">Technical & Soft Skills</h3>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Technical Skills (Comma separated)</label>
+                            <input type="text" id="input-techSkills" oninput="updateResumeData()" placeholder="JavaScript, React, Node.js, Python, AWS" class="w-full px-3 py-2 bg-obsidian-950 border border-obsidian-700 rounded-lg text-sm text-white placeholder-slate-500 focus:ring-1 focus:ring-slate-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Soft Skills / Core Competencies</label>
+                            <input type="text" id="input-softSkills" oninput="updateResumeData()" placeholder="Agile Leadership, Cross-Functional Teamwork, Strategic Planning" class="w-full px-3 py-2 bg-obsidian-950 border border-obsidian-700 rounded-lg text-sm text-white placeholder-slate-500 focus:ring-1 focus:ring-slate-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Languages</label>
+                            <input type="text" id="input-languages" oninput="updateResumeData()" placeholder="English (Native), Spanish (Working)" class="w-full px-3 py-2 bg-obsidian-950 border border-obsidian-700 rounded-lg text-sm text-white placeholder-slate-500 focus:ring-1 focus:ring-slate-400 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Certifications Dynamic Section -->
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-center justify-between border-b border-obsidian-700 pb-2">
+                            <h3 class="text-xs sm:text-sm font-semibold text-white">Certifications & Licenses</h3>
+                            <button onclick="addCertEntry()" class="px-2 py-1 text-xs font-medium text-white bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 rounded-lg flex items-center gap-1">
+                                <i class="fa-solid fa-plus"></i> Add Cert
+                            </button>
+                        </div>
+                        <div id="cert-list-container" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Key Projects Dynamic Section -->
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-center justify-between border-b border-obsidian-700 pb-2">
+                            <h3 class="text-xs sm:text-sm font-semibold text-white">Featured Projects</h3>
+                            <button onclick="addProjectEntry()" class="px-2 py-1 text-xs font-medium text-white bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 rounded-lg flex items-center gap-1">
+                                <i class="fa-solid fa-plus"></i> Add Project
+                            </button>
+                        </div>
+                        <div id="project-list-container" class="space-y-3"></div>
+                    </div>
+                </div>
+
+                <!-- STEP 5: Layout & Styling Customization -->
+                <div id="step-panel-5" class="step-panel space-y-6 hidden">
+                    <h3 class="text-sm sm:text-base font-semibold text-white border-b border-obsidian-700 pb-2">Customization & ATS Templates</h3>
+
+                    <!-- Template Chooser -->
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-2">Resume Layout Template</label>
+                        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                            <button onclick="setTemplate('modern')" id="tpl-btn-modern" class="p-2.5 sm:p-3 border-2 border-white bg-obsidian-800 rounded-xl text-center flex flex-col items-center gap-1 transition-all">
+                                <i class="fa-solid fa-table-columns text-white text-base sm:text-lg"></i>
+                                <span class="text-[11px] sm:text-xs font-semibold text-white">Modern Sidebar</span>
+                            </button>
+                            <button onclick="setTemplate('ats')" id="tpl-btn-ats" class="p-2.5 sm:p-3 border-2 border-obsidian-700 bg-obsidian-950 rounded-xl text-center flex flex-col items-center gap-1 hover:border-obsidian-600 transition-all">
+                                <i class="fa-solid fa-align-left text-slate-400 text-base sm:text-lg"></i>
+                                <span class="text-[11px] sm:text-xs font-semibold text-slate-300">Clean Single-Col</span>
+                            </button>
+                            <button onclick="setTemplate('executive')" id="tpl-btn-executive" class="p-2.5 sm:p-3 border-2 border-obsidian-700 bg-obsidian-950 rounded-xl text-center flex flex-col items-center gap-1 hover:border-obsidian-600 transition-all">
+                                <i class="fa-solid fa-heading text-slate-400 text-base sm:text-lg"></i>
+                                <span class="text-[11px] sm:text-xs font-semibold text-slate-300">Executive Serif</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Accent Swatch Palette -->
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-2">Accent Color</label>
+                        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                            <button onclick="setAccentColor('#09090b')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-zinc-900 border border-white/40 hover:scale-105 transition-transform" title="Obsidian Black"></button>
+                            <button onclick="setAccentColor('#2563eb')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-600 hover:scale-105 transition-transform"></button>
+                            <button onclick="setAccentColor('#0d9488')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-teal-600 hover:scale-105 transition-transform"></button>
+                            <button onclick="setAccentColor('#059669')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-600 hover:scale-105 transition-transform"></button>
+                            <button onclick="setAccentColor('#7c3aed')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-purple-600 hover:scale-105 transition-transform"></button>
+                            <button onclick="setAccentColor('#dc2626')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-red-600 hover:scale-105 transition-transform"></button>
+                            <div class="flex items-center gap-1.5 ml-1 border-l pl-2.5 border-obsidian-700">
+                                <label class="text-[11px] text-slate-400">Custom:</label>
+                                <input type="color" id="input-accentCustom" onchange="setAccentColor(this.value)" class="w-7 h-7 sm:w-8 sm:h-8 rounded cursor-pointer border border-obsidian-600 bg-transparent">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Font Family Selector -->
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-2">Typography Pairings</label>
+                        <select id="input-fontSelect" onchange="setFontPairing(this.value)" class="w-full px-3 py-2 border border-obsidian-700 bg-obsidian-950 text-white rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-slate-400">
+                            <option value="Inter">Modern Sans (Inter - Recommended ATS)</option>
+                            <option value="Roboto">Clean Technical (Roboto)</option>
+                            <option value="Merriweather">Executive Classic (Merriweather Serif)</option>
+                        </select>
+                    </div>
+
+                    <!-- Spacing / Density Slider -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-xs font-medium text-slate-300">Layout Spacing Density</label>
+                            <span id="density-label" class="text-xs font-semibold text-white">Normal</span>
+                        </div>
+                        <input type="range" id="input-density" min="1" max="3" value="2" step="1" oninput="setDensity(this.value)" class="w-full accent-white">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Wizard Footer Navigation Controls -->
+            <div class="bg-obsidian-950/80 border-t border-obsidian-700 px-3.5 sm:px-6 py-3 flex justify-between items-center">
+                <button id="btn-prev-step" onclick="navigateWizard(-1)" class="px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-slate-300 hover:text-white bg-obsidian-800 border border-obsidian-700 rounded-lg shadow-sm disabled:opacity-30 disabled:cursor-not-allowed">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Prev
+                </button>
+                <span id="step-indicator-text" class="text-xs text-slate-400 font-medium">Step 1 of 5</span>
+                <button id="btn-next-step" onclick="navigateWizard(1)" class="px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-black bg-white hover:bg-slate-200 rounded-lg shadow-sm">
+                    Next <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Sticky Responsive Resume Preview Paper -->
+        <section id="column-preview" class="lg:col-span-6 flex flex-col items-center justify-start hidden lg:flex w-full sticky top-20">
+            
+            <div class="w-full flex justify-between items-center mb-2 sm:mb-3 no-print px-1">
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                    <i class="fa-solid fa-eye text-white"></i> Real-Time Preview (A4)
+                </span>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="manualZoom(-0.05)" class="w-6 h-6 sm:w-7 sm:h-7 bg-obsidian-800 border border-obsidian-700 rounded text-slate-300 hover:bg-obsidian-700 text-xs flex items-center justify-center shadow-sm" title="Zoom Out">
+                        <i class="fa-solid fa-minus"></i>
+                    </button>
+                    <span id="zoom-level-text" class="text-xs text-slate-400 w-10 sm:w-12 text-center font-mono">100%</span>
+                    <button onclick="manualZoom(0.05)" class="w-6 h-6 sm:w-7 sm:h-7 bg-obsidian-800 border border-obsidian-700 rounded text-slate-300 hover:bg-obsidian-700 text-xs flex items-center justify-center shadow-sm" title="Zoom In">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Responsive Outer Scaling Container -->
+            <div id="preview-viewport-wrapper" class="preview-outer-wrapper p-2 sm:p-4 bg-obsidian-900 rounded-xl border border-obsidian-700 min-h-[500px]">
+                <div id="resume-preview-container" class="paper-preview p-6 sm:p-10 text-slate-800 flex flex-col justify-between">
+                    <!-- Dynamic Document Content Body renders here -->
+                    <div id="resume-render-target" class="resume-content space-y-4">
+                        <!-- Content auto-rendered by JS engine -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- AdSense Sidebar Floating Hook Placement (Desktop view) -->
+    <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-2 no-print">
+        <div class="ad-container ad-sidebar bg-obsidian-900/60 border border-dashed border-obsidian-700 rounded-lg p-3 text-center text-xs text-slate-500 flex items-center justify-center min-h-[90px]">
+            <span><i class="fa-solid fa-rectangle-ad mr-1"></i> Advertisement Banner Slot (In-Feed / Leaderboard 728x90)</span>
+        </div>
+    </div>
+
+    <!-- SEO & AdSense Content Rich Article Section -->
+    <footer class="bg-obsidian-900 border-t border-obsidian-700 mt-12 py-12 px-4 sm:px-6 lg:px-8 no-print">
+        <div class="max-w-4xl mx-auto space-y-8">
+            
+            <div class="text-center space-y-2">
+                <h2 class="text-2xl font-bold text-white">How to Build an ATS-Optimized Resume in 2026</h2>
+                <p class="text-sm text-slate-400">Essential formatting guidelines to pass Applicant Tracking Systems and impress recruiters.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-400">
+                <div class="p-5 bg-obsidian-950 rounded-xl border border-obsidian-700 space-y-2">
+                    <h3 class="font-semibold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-emerald-400"></i> What is ATS Parsing?
+                    </h3>
+                    <p class="text-xs leading-relaxed text-slate-400">
+                        Applicant Tracking Systems (ATS) automatically scan, parse, and rank resumes before a recruiter views them. Complex graphics, non-standard fonts, tables, and unusual section titles can cause parsing errors, getting qualified candidates filtered out.
+                    </p>
+                </div>
+
+                <div class="p-5 bg-obsidian-950 rounded-xl border border-obsidian-700 space-y-2">
+                    <h3 class="font-semibold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-bullseye text-slate-200"></i> Action Verbs & Measurable Metrics
+                    </h3>
+                    <p class="text-xs leading-relaxed text-slate-400">
+                        Start every bullet point with strong action verbs like <em>Engineered, Spearheaded, Accelerated, or Optimized</em>. Quantify achievements with metrics (e.g., "Increased conversion rates by 34% across 100k active users").
+                    </p>
+                </div>
+            </div>
+
+            <div class="space-y-4 text-sm text-slate-300 leading-relaxed border-t border-obsidian-700 pt-6">
+                <h3 class="text-lg font-bold text-white">Top ATS Resume Tips for 2026 Candidate Screening</h3>
+                <ul class="list-disc pl-5 space-y-2 text-xs sm:text-sm text-slate-400">
+                    <li><strong class="text-slate-200">Stick to Standard Section Titles:</strong> Use conventional headers like "Work Experience", "Education", and "Skills". Avoid creative alternatives like "My Journey" or "Where I've Been".</li>
+                    <li><strong class="text-slate-200">Clean Single or Two-Column Hierarchy:</strong> Keep margins clean and font size hierarchically structured between 10pt and 14pt.</li>
+                    <li><strong class="text-slate-200">Standard File Formats:</strong> PDF generation outputted directly as text-vector elements preserves font rendering without corrupting ATS text extractors.</li>
+                    <li><strong class="text-slate-200">Keyword Alignment:</strong> Integrate hard technical skills directly matching job descriptions into both your skills block and achievement bullet points.</li>
+                </ul>
+            </div>
+
+            <!-- AdSense Bottom Placement Container -->
+            <div class="ad-container ad-bottom bg-obsidian-950 border border-dashed border-obsidian-700 rounded-lg p-4 text-center text-xs text-slate-500 min-h-[100px] flex items-center justify-center">
+                <span><i class="fa-solid fa-rectangle-ad mr-1"></i> Footer Advertisement Responsive Container (300x250 / 970x90)</span>
+            </div>
+
+            <div class="text-center text-xs text-slate-500 border-t border-obsidian-800 pt-6">
+                &copy; 2026 ResumePulse Builder. All client-side code running securely in your local browser. Zero server data collection.
+            </div>
+
+            <!-- Custom Developer Footer Credit -->
+            <div class="border-t border-obsidian-800 pt-6 mt-6 text-center">
+                <p class="text-xs font-semibold tracking-wider text-slate-400 uppercase flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-code text-white"></i>
+                    Developed and designed by
+                    <a href="https://alyanyousafzai.com" target="_blank" rel="noopener noreferrer"
+                       class="text-white font-bold hover:text-emerald-400 transition-colors">
+                        ALYAN YOUSAFZAI
+                    </a>
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Toast Notification Overlay -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-white text-black px-4 py-3 rounded-lg shadow-2xl text-xs sm:text-sm flex items-center gap-2 transition-all transform translate-y-20 opacity-0 z-50 pointer-events-none font-medium">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-600"></i>
+        <span id="toast-message">Progress auto-saved to browser</span>
+    </div>
+
+    <!-- JavaScript Application Engine Core logic -->
+    <script>
+        // ==========================================
+        // 1. APPLICATION STATE & RESPONSIVE SCALER
+        // ==========================================
+        const STORAGE_KEY = 'resumepulse_user_data_2026';
+
+        let currentWizardStep = 1;
+        let currentZoomLevel = 1.0;
+        let isUserManualZoom = false;
+        let photoDataBase64 = '';
+
+        // Default Empty Schema
+        // Dynamic Viewport Auto-scaler for standard A4 preview
+        function calculateAutoFitScale() {
+            if (isUserManualZoom) return;
+
+            const wrapper = document.getElementById('preview-viewport-wrapper');
+            const paper = document.getElementById('resume-preview-container');
+            if (!wrapper || !paper) return;
+
+            const wrapperWidth = wrapper.clientWidth - 24; // padding offset
+            const paperStandardWidth = 794; // approx 210mm in standard screen px at 96dpi
+
+            if (wrapperWidth < paperStandardWidth) {
+                currentZoomLevel = wrapperWidth / paperStandardWidth;
+            } else {
+                currentZoomLevel = 1.0;
+            }
+
+            paper.style.transform = `scale(${currentZoomLevel})`;
+            document.getElementById('zoom-level-text').innerText = `${Math.round(currentZoomLevel * 100)}%`;
+        }
+
+        window.addEventListener('resize', () => {
+            calculateAutoFitScale();
+        });
+
+        function manualZoom(delta) {
+            isUserManualZoom = true;
+            currentZoomLevel = Math.min(Math.max(0.4, currentZoomLevel + delta), 1.4);
+            const container = document.getElementById('resume-preview-container');
+            if (container) {
+                container.style.transform = `scale(${currentZoomLevel})`;
+            }
+            document.getElementById('zoom-level-text').innerText = `${Math.round(currentZoomLevel * 100)}%`;
+        }
+
+        // ==========================================
+        // 2. INITIALIZATION & STORAGE HANDLERS
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadFromLocalStorage();
+            renderWizardEntries();
+            updateResumeData();
+            updateWizardNavigationUI();
+            setTimeout(calculateAutoFitScale, 100);
+        });
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(resumeData));
+                showToast('Progress auto-saved');
+            } catch (e) {
+                console.error('Failed to save to localStorage', e);
+            }
+        }
+
+        function loadFromLocalStorage() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    resumeData = JSON.parse(saved);
+                    populateFormInputs();
+                } catch (e) {
+                    console.error('Failed to parse localStorage', e);
+                }
+            } else {
+                // Populate default sample if empty
+                resumeData = JSON.parse(JSON.stringify(samplePreset));
+                populateFormInputs();
+            }
+        }
+
+        function populateFormInputs() {
+            document.getElementById('input-fullName').value = resumeData.fullName || '';
+            document.getElementById('input-jobTitle').value = resumeData.jobTitle || '';
+            document.getElementById('input-email').value = resumeData.email || '';
+            document.getElementById('input-phone').value = resumeData.phone || '';
+            document.getElementById('input-location').value = resumeData.location || '';
+            document.getElementById('input-website').value = resumeData.website || '';
+            document.getElementById('input-summary').value = resumeData.summary || '';
+            
+            document.getElementById('input-togglePhoto').checked = resumeData.includePhoto || false;
+            document.getElementById('photo-upload-container').classList.toggle('hidden', !resumeData.includePhoto);
+
+            document.getElementById('input-techSkills').value = resumeData.skills?.technical || '';
+            document.getElementById('input-softSkills').value = resumeData.skills?.soft || '';
+            document.getElementById('input-languages').value = resumeData.skills?.languages || '';
+
+            document.getElementById('input-fontSelect').value = resumeData.fontPairing || 'Inter';
+            document.getElementById('input-density').value = resumeData.density || 2;
+            
+            if (resumeData.photoUrl) {
+                photoDataBase64 = resumeData.photoUrl;
+            }
+
+            setAccentColor(resumeData.accentColor || '#2563eb', false);
+            setTemplate(resumeData.template || 'modern', false);
+        }
+
+        function loadSampleData() {
+            resumeData = JSON.parse(JSON.stringify(samplePreset));
+            populateFormInputs();
+            renderWizardEntries();
+            updateResumeData();
+            showToast('Sample preset data loaded successfully');
+        }
+
+        function confirmReset() {
+            if (confirm('Are you sure you want to reset all form fields and clear your saved resume data?')) {
+                localStorage.removeItem(STORAGE_KEY);
+                resumeData = {
+                    fullName: '',
+                    jobTitle: '',
+                    email: '',
+                    phone: '',
+                    location: '',
+                    website: '',
+                    summary: '',
+                    includePhoto: false,
+                    photoUrl: '',
+                    template: 'modern',
+                    accentColor: '#2563eb',
+                    fontPairing: 'Inter',
+                    density: 2,
+                    experiences: [],
+                    education: [],
+                    skills: { technical: '', soft: '', languages: '' },
+                    certifications: [],
+                    projects: []
+                };
+                photoDataBase64 = '';
+                populateFormInputs();
+                renderWizardEntries();
+                updateResumeData();
+                showToast('Form cleared successfully');
+            }
+        }
+
+        // ==========================================
+        // 3. WIZARD STEP NAVIGATION & TAB SWITCHER
+        // ==========================================
+        function setWizardStep(step) {
+            currentWizardStep = step;
+            
+            // Toggle Panel Visibility
+            for (let i = 1; i <= 5; i++) {
+                const panel = document.getElementById(`step-panel-${i}`);
+                const tab = document.getElementById(`wizard-tab-${i}`);
+                if (panel && tab) {
+                    if (i === step) {
+                        panel.classList.remove('hidden');
+                        tab.classList.add('bg-white', 'shadow-sm', 'border', 'border-slate-200', 'text-brand-700');
+                        tab.classList.remove('text-slate-600');
+                        tab.querySelector('span').classList.add('bg-brand-600', 'text-white');
+                        tab.querySelector('span').classList.remove('bg-slate-200', 'text-slate-600');
+                    } else {
+                        panel.classList.add('hidden');
+                        tab.classList.remove('bg-white', 'shadow-sm', 'border', 'border-slate-200', 'text-brand-700');
+                        tab.classList.add('text-slate-600');
+                        tab.querySelector('span').classList.remove('bg-brand-600', 'text-white');
+                        tab.querySelector('span').classList.add('bg-slate-200', 'text-slate-600');
+                    }
+                }
+            }
+            updateWizardNavigationUI();
+        }
+
+        function navigateWizard(direction) {
+            const nextStep = currentWizardStep + direction;
+            if (nextStep >= 1 && nextStep <= 5) {
+                setWizardStep(nextStep);
+            }
+        }
+
+        function updateWizardNavigationUI() {
+            document.getElementById('step-indicator-text').innerText = `Step ${currentWizardStep} of 5`;
+            document.getElementById('btn-prev-step').disabled = (currentWizardStep === 1);
+            
+            const nextBtn = document.getElementById('btn-next-step');
+            if (currentWizardStep === 5) {
+                nextBtn.innerHTML = 'Preview & Download <i class="fa-solid fa-check ml-1"></i>';
+            } else {
+                nextBtn.innerHTML = 'Next <i class="fa-solid fa-arrow-right ml-1"></i>';
+            }
+        }
+
+        function switchMobileTab(mode) {
+            const editCol = document.getElementById('column-form');
+            const previewCol = document.getElementById('column-preview');
+            const btnEdit = document.getElementById('tab-btn-edit');
+            const btnPreview = document.getElementById('tab-btn-preview');
+
+            if (mode === 'edit') {
+                editCol.classList.remove('hidden');
+                previewCol.classList.add('hidden');
+                btnEdit.classList.add('bg-brand-50', 'text-brand-700', 'border', 'border-brand-200');
+                btnEdit.classList.remove('text-slate-600');
+                btnPreview.classList.remove('bg-brand-50', 'text-brand-700', 'border', 'border-brand-200');
+                btnPreview.classList.add('text-slate-600');
+            } else {
+                editCol.classList.add('hidden');
+                previewCol.classList.remove('hidden');
+                previewCol.classList.add('flex');
+                btnPreview.classList.add('bg-brand-50', 'text-brand-700', 'border', 'border-brand-200');
+                btnPreview.classList.remove('text-slate-600');
+                btnEdit.classList.remove('bg-brand-50', 'text-brand-700', 'border', 'border-brand-200');
+                btnEdit.classList.add('text-slate-600');
+                
+                // Recalculate preview scaling upon switching tab view
+                setTimeout(calculateAutoFitScale, 50);
+            }
+        }
+
+        // --- Experience Stackable Inputs for Responsive Mobile Grids ---
+        function renderExperienceList() {
+            const container = document.getElementById('experience-list-container');
+            container.innerHTML = '';
+            
+            if (resumeData.experiences.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic">No work experience entries added yet. Click "Add Position" above.</p>`;
+                return;
+            }
+
+            resumeData.experiences.forEach((exp, idx) => {
+                const card = document.createElement('div');
+                card.className = "p-3.5 bg-obsidian-950 border border-obsidian-700 rounded-xl space-y-3 relative group";
+                card.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-slate-300">Position #${idx + 1}</span>
+                        <button onclick="removeExperienceEntry('${exp.id}')" class="text-xs text-red-400 hover:text-red-300 font-medium py-1 px-2 rounded">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Remove
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <input type="text" value="${escapeHtml(exp.role || '')}" oninput="updateExpField('${exp.id}', 'role', this.value)" placeholder="Job Title *" class="px-3 py-1.5 bg-obsidian-900 border border-obsidian-700 rounded-lg text-xs text-white focus:ring-1 focus:ring-slate-400">
+                        <input type="text" value="${escapeHtml(exp.company || '')}" oninput="updateExpField('${exp.id}', 'company', this.value)" placeholder="Company Name *" class="px-3 py-1.5 bg-obsidian-900 border border-obsidian-700 rounded-lg text-xs text-white focus:ring-1 focus:ring-slate-400">
+                        <input type="text" value="${escapeHtml(exp.location || '')}" oninput="updateExpField('${exp.id}', 'location', this.value)" placeholder="Location (e.g. New York, NY)" class="px-3 py-1.5 bg-obsidian-900 border border-obsidian-700 rounded-lg text-xs text-white focus:ring-1 focus:ring-slate-400">
+                        <input type="text" value="${escapeHtml(exp.startDate || '')}" oninput="updateExpField('${exp.id}', 'startDate', this.value)" placeholder="Dates (e.g. 2021 - Present)" class="px-3 py-1.5 bg-obsidian-900 border border-obsidian-700 rounded-lg text-xs text-white focus:ring-1 focus:ring-slate-400">
+                    </div>
+                    <textarea rows="3" oninput="updateExpField('${exp.id}', 'description', this.value)" placeholder="Key achievements and bullet points..." class="w-full px-3 py-1.5 bg-obsidian-900 border border-obsidian-700 rounded-lg text-xs text-white focus:ring-1 focus:ring-slate-400">${escapeHtml(exp.description || '')}</textarea>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // --- Certifications Responsive Grid ---
+        function renderCertList() {
+            const container = document.getElementById('cert-list-container');
+            container.innerHTML = '';
+            resumeData.certifications.forEach(cert => {
+                const div = document.createElement('div');
+                div.className = "grid grid-cols-12 gap-2 items-center bg-obsidian-950 p-2 border border-obsidian-700 rounded-lg";
+                div.innerHTML = `
+                    <input type="text" value="${escapeHtml(cert.title || '')}" oninput="updateCertField('${cert.id}', 'title', this.value)" placeholder="Certification Title" class="col-span-12 sm:col-span-5 px-2.5 py-1.5 bg-obsidian-900 border border-obsidian-700 rounded text-xs text-white">
+                    <input type="text" value="${escapeHtml(cert.issuer || '')}" oninput="updateCertField('${cert.id}', 'issuer', this.value)" placeholder="Issuer" class="col-span-7 sm:col-span-4 px-2.5 py-1.5 bg-obsidian-900 border border-obsidian-700 rounded text-xs text-white">
+                    <input type="text" value="${escapeHtml(cert.year || '')}" oninput="updateCertField('${cert.id}', 'year', this.value)" placeholder="Year" class="col-span-3 sm:col-span-2 px-2.5 py-1.5 bg-obsidian-900 border border-obsidian-700 rounded text-xs text-white">
+                    <button onclick="removeCertEntry('${cert.id}')" class="col-span-2 sm:col-span-1 text-red-400 hover:text-red-300 text-center text-xs py-1"><i class="fa-solid fa-xmark"></i></button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addCertEntry() {
+            resumeData.certifications.push({ id: 'cert-' + Date.now(), title: '', issuer: '', year: '' });
+            renderCertList();
+            updateResumeData();
+        }
+
+        function updateCertField(id, key, val) {
+            const item = resumeData.certifications.find(x => x.id === id);
+            if (item) {
+                item[key] = val;
+                updateResumeData();
+            }
+        }
+
+        function removeCertEntry(id) {
+            resumeData.certifications = resumeData.certifications.filter(x => x.id !== id);
+            renderCertList();
+            updateResumeData();
+        }
+
+        // --- Projects ---
+        function renderProjectList() {
+            const container = document.getElementById('project-list-container');
+            container.innerHTML = '';
+            resumeData.projects.forEach(proj => {
+                const div = document.createElement('div');
+                div.className = "p-3 bg-obsidian-950 border border-obsidian-700 rounded-lg space-y-2";
+                div.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <input type="text" value="${proj.name || ''}" oninput="updateProjField('${proj.id}', 'name', this.value)" placeholder="Project Name" class="font-semibold px-2 py-1 bg-obsidian-900 border border-obsidian-700 rounded text-xs text-white flex-1 mr-2">
+                        <button onclick="removeProjEntry('${proj.id}')" class="text-red-400 hover:text-red-300 text-xs"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="text" value="${proj.tech || ''}" oninput="updateProjField('${proj.id}', 'tech', this.value)" placeholder="Tech Stack (e.g. React, Node)" class="px-2 py-1 bg-obsidian-900 border border-obsidian-700 rounded text-xs text-white">
+                        <input type="text" value="${proj.link || ''}" oninput="updateProjField('${proj.id}', 'link', this.value)" placeholder="Link/URL" class="px-2 py-1 bg-obsidian-900 border border-obsidian-700 rounded text-xs text-white">
+                    </div>
+                    <textarea rows="2" oninput="updateProjField('${proj.id}', 'description', this.value)" placeholder="Brief project summary..." class="w-full px-2 py-1 bg-obsidian-900 border border-obsidian-700 rounded text-xs text-white">${proj.description || ''}</textarea>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addProjectEntry() {
+            resumeData.projects.push({ id: 'proj-' + Date.now(), name: '', tech: '', link: '', description: '' });
+            renderProjectList();
+            updateResumeData();
+        }
+
+        function updateProjField(id, key, val) {
+            const item = resumeData.projects.find(x => x.id === id);
+            if (item) {
+                item[key] = val;
+                updateResumeData();
+            }
+        }
+
+        function removeProjEntry(id) {
+            resumeData.projects = resumeData.projects.filter(x => x.id !== id);
+            renderProjectList();
+            updateResumeData();
+        }
+
+        // ==========================================
+        // 5. PROFILE PHOTO & UPLOADER VALIDATION
+        // ==========================================
+        function togglePhotoUpload() {
+            const isChecked = document.getElementById('input-togglePhoto').checked;
+            resumeData.includePhoto = isChecked;
+            document.getElementById('photo-upload-container').classList.toggle('hidden', !isChecked);
+            updateResumeData();
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Enforce size limit < 2MB
+            if (file.size > 2 * 1024 * 1024) {
+                alert('File size exceeds the 2MB limit. Please select a smaller photo.');
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                photoDataBase64 = e.target.result;
+                resumeData.photoUrl = photoDataBase64;
+                updateResumeData();
+                showToast('Photo uploaded successfully');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ==========================================
+        // 6. STYLING & CUSTOMIZATION CONTROLS
+        // ==========================================
+        function setAccentColor(hex, triggerSave = true) {
+            resumeData.accentColor = hex;
+            document.documentElement.style.setProperty('--accent-color', hex);
+            document.documentElement.style.setProperty('--accent-color-light', hex + '15'); // 15% opacity hex tint
+            if (triggerSave) updateResumeData();
+        }
+
+        function setFontPairing(fontFamily, triggerSave = true) {
+            resumeData.fontPairing = fontFamily;
+            document.documentElement.style.setProperty('--resume-font', `'${fontFamily}', sans-serif`);
+            if (triggerSave) updateResumeData();
+        }
+
+        function setDensity(densityVal, triggerSave = true) {
+            resumeData.density = parseInt(densityVal);
+            const label = document.getElementById('density-label');
+            
+            let gap = '0.75rem';
+            let fontSize = '14px';
+
+            if (resumeData.density == 1) {
+                gap = '0.45rem';
+                fontSize = '12.5px';
+                if (label) label.innerText = 'Compact';
+            } else if (resumeData.density == 3) {
+                gap = '1.1rem';
+                fontSize = '15px';
+                if (label) label.innerText = 'Spacious';
+            } else {
+                if (label) label.innerText = 'Normal';
+            }
+
+            document.documentElement.style.setProperty('--resume-density-gap', gap);
+            document.documentElement.style.setProperty('--resume-font-size', fontSize);
+
+            if (triggerSave) updateResumeData();
+        }
+
+        function setTemplate(templateName, triggerSave = true) {
+            resumeData.template = templateName;
+            
+            // Highlight active button UI
+            ['modern', 'ats', 'executive'].forEach(t => {
+                const btn = document.getElementById(`tpl-btn-${t}`);
+                if (btn) {
+                    if (t === templateName) {
+                        btn.className = "p-3 border-2 border-white bg-obsidian-800 rounded-xl text-center flex flex-col items-center gap-1.5 transition-all";
+                        const icon = btn.querySelector('i');
+                        const text = btn.querySelector('span');
+                        if (icon) icon.className = icon.className.replace('text-slate-400', 'text-white');
+                        if (text) text.className = text.className.replace('text-slate-300', 'text-white');
+                    } else {
+                        btn.className = "p-3 border-2 border-obsidian-700 bg-obsidian-950 rounded-xl text-center flex flex-col items-center gap-1.5 hover:border-obsidian-600 transition-all";
+                        const icon = btn.querySelector('i');
+                        const text = btn.querySelector('span');
+                        if (icon) icon.className = icon.className.replace('text-white', 'text-slate-400');
+                        if (text) text.className = text.className.replace('text-white', 'text-slate-300');
+                    }
+                }
+            });
+
+            if (triggerSave) updateResumeData();
+        }
+
+        function adjustZoom(delta) {
+            currentZoomLevel = Math.min(Math.max(0.6, currentZoomLevel + delta), 1.4);
+            const container = document.getElementById('resume-preview-container');
+            container.style.transform = `scale(${currentZoomLevel})`;
+            document.getElementById('zoom-level-text').innerText = `${Math.round(currentZoomLevel * 100)}%`;
+        }
+
+        // ==========================================
+        // 7. REAL-TIME LIVE RENDER ENGINE
+        // ==========================================
+        function updateResumeData() {
+            // Read main values
+            resumeData.fullName = document.getElementById('input-fullName').value;
+            resumeData.jobTitle = document.getElementById('input-jobTitle').value;
+            resumeData.email = document.getElementById('input-email').value;
+            resumeData.phone = document.getElementById('input-phone').value;
+            resumeData.location = document.getElementById('input-location').value;
+            resumeData.website = document.getElementById('input-website').value;
+            resumeData.summary = document.getElementById('input-summary').value;
+
+            resumeData.skills.technical = document.getElementById('input-techSkills').value;
+            resumeData.skills.soft = document.getElementById('input-softSkills').value;
+            resumeData.skills.languages = document.getElementById('input-languages').value;
+
+            saveToLocalStorage();
+            renderResumePreview();
+        }
+
+        function renderResumePreview() {
+            const target = document.getElementById('resume-render-target');
+            if (!target) return;
+
+            const tpl = resumeData.template;
+            
+            if (tpl === 'ats') {
+                target.innerHTML = buildSingleColumnATSHtml();
+            } else if (tpl === 'executive') {
+                target.innerHTML = buildExecutiveSerifHtml();
+            } else {
+                target.innerHTML = buildModernSidebarHtml();
+            }
+        }
+
+        // --- Template Generator 1: Modern Sidebar View ---
+        function buildModernSidebarHtml() {
+            const hasPhoto = resumeData.includePhoto && photoDataBase64;
+
+            return `
+                <div class="grid grid-cols-12 gap-6 items-start">
+                    <!-- Left Sidebar Column (4 Cols) -->
+                    <div class="col-span-4 border-r border-slate-200 pr-4 space-y-4">
+                        ${hasPhoto ? `
+                            <div class="flex justify-center mb-3">
+                                <img src="${photoDataBase64}" alt="Profile Photo" class="photo-container shadow-sm border border-slate-200">
+                            </div>
+                        ` : ''}
+
+                        <div>
+                            <h1 class="text-xl font-bold text-slate-900 leading-tight">${escapeHtml(resumeData.fullName || 'Your Full Name')}</h1>
+                            <p class="text-xs font-semibold preview-theme-accent uppercase tracking-wider mt-1">${escapeHtml(resumeData.jobTitle || 'Professional Title')}</p>
+                        </div>
+
+                        <!-- Contact Details Block -->
+                        <div class="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-100">
+                            ${resumeData.email ? `<div><i class="fa-solid fa-envelope w-4 text-slate-400"></i> ${escapeHtml(resumeData.email)}</div>` : ''}
+                            ${resumeData.phone ? `<div><i class="fa-solid fa-phone w-4 text-slate-400"></i> ${escapeHtml(resumeData.phone)}</div>` : ''}
+                            ${resumeData.location ? `<div><i class="fa-solid fa-location-dot w-4 text-slate-400"></i> ${escapeHtml(resumeData.location)}</div>` : ''}
+                            ${resumeData.website ? `<div><i class="fa-solid fa-globe w-4 text-slate-400"></i> ${escapeHtml(resumeData.website)}</div>` : ''}
+                        </div>
+
+                        <!-- Skills Sidebar Block -->
+                        ${renderSkillsSection()}
+
+                        <!-- Certifications Sidebar Block -->
+                        ${renderCertificationsSection()}
+                    </div>
+
+                    <!-- Right Main Content Column (8 Cols) -->
+                    <div class="col-span-8 space-y-4">
+                        <!-- Summary -->
+                        ${resumeData.summary ? `
+                            <div class="section-block">
+                                <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400 pb-1 border-b border-slate-200 mb-2">Professional Summary</h2>
+                                <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(resumeData.summary)}</p>
+                            </div>
+                        ` : ''}
+
+                        <!-- Work Experience -->
+                        ${renderExperienceSection()}
+
+                        <!-- Education -->
+                        ${renderEducationSection()}
+
+                        <!-- Projects -->
+                        ${renderProjectsSection()}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- Template Generator 2: Clean ATS Single-Column ---
+        function buildSingleColumnATSHtml() {
+            return `
+                <div class="space-y-4">
+                    <!-- Header -->
+                    <div class="text-center border-b pb-3 border-slate-200">
+                        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">${escapeHtml(resumeData.fullName || 'Your Full Name')}</h1>
+                        <p class="text-sm font-semibold preview-theme-accent mt-0.5">${escapeHtml(resumeData.jobTitle || 'Professional Title')}</p>
+                        
+                        <div class="flex flex-wrap justify-center gap-3 text-xs text-slate-600 mt-2">
+                            ${resumeData.email ? `<span><i class="fa-solid fa-envelope mr-1 text-slate-400"></i>${escapeHtml(resumeData.email)}</span>` : ''}
+                            ${resumeData.phone ? `<span>| <i class="fa-solid fa-phone mr-1 text-slate-400"></i>${escapeHtml(resumeData.phone)}</span>` : ''}
+                            ${resumeData.location ? `<span>| <i class="fa-solid fa-location-dot mr-1 text-slate-400"></i>${escapeHtml(resumeData.location)}</span>` : ''}
+                            ${resumeData.website ? `<span>| <i class="fa-solid fa-globe mr-1 text-slate-400"></i>${escapeHtml(resumeData.website)}</span>` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Summary -->
+                    ${resumeData.summary ? `
+                        <div class="section-block">
+                            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800 border-b-2 preview-theme-border pb-1 mb-2">Executive Summary</h2>
+                            <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(resumeData.summary)}</p>
+                        </div>
+                    ` : ''}
+
+                    <!-- Experience -->
+                    ${renderExperienceSection()}
+
+                    <!-- Education -->
+                    ${renderEducationSection()}
+
+                    <!-- Skills -->
+                    ${renderSkillsSection()}
+
+                    <!-- Projects & Certifications -->
+                    ${renderProjectsSection()}
+                    ${renderCertificationsSection()}
+                </div>
+            `;
+        }
+
+        // --- Template Generator 3: Executive Serif ---
+        function buildExecutiveSerifHtml() {
+            return `
+                <div class="space-y-4 font-serif">
+                    <!-- Header -->
+                    <div class="border-b-2 border-slate-900 pb-3 flex justify-between items-end">
+                        <div>
+                            <h1 class="text-2xl font-bold text-slate-900">${escapeHtml(resumeData.fullName || 'Your Full Name')}</h1>
+                            <p class="text-xs font-medium text-slate-600 italic mt-0.5">${escapeHtml(resumeData.jobTitle || 'Professional Title')}</p>
+                        </div>
+                        <div class="text-right text-[11px] text-slate-600 space-y-0.5 font-sans">
+                            ${resumeData.email ? `<div>${escapeHtml(resumeData.email)}</div>` : ''}
+                            ${resumeData.phone ? `<div>${escapeHtml(resumeData.phone)}</div>` : ''}
+                            ${resumeData.location ? `<div>${escapeHtml(resumeData.location)}</div>` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Summary -->
+                    ${resumeData.summary ? `
+                        <div class="section-block">
+                            <h2 class="text-xs font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2 font-sans">Profile</h2>
+                            <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(resumeData.summary)}</p>
+                        </div>
+                    ` : ''}
+
+                    <!-- Experience -->
+                    ${renderExperienceSection()}
+
+                    <!-- Education -->
+                    ${renderEducationSection()}
+
+                    <!-- Skills -->
+                    ${renderSkillsSection()}
+
+                    <!-- Projects & Certs -->
+                    ${renderProjectsSection()}
+                    ${renderCertificationsSection()}
+                </div>
+            `;
+        }
+
+        // --- Sub-renderers ---
+        function renderExperienceSection() {
+            if (!resumeData.experiences || resumeData.experiences.length === 0) return '';
+            return `
+                <div class="section-block">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800 border-b-2 preview-theme-border pb-1 mb-2.5">Work Experience</h2>
+                    <div class="space-y-3">
+                        ${resumeData.experiences.map(exp => `
+                            <div class="entry-item">
+                                <div class="flex justify-between items-baseline">
+                                    <h3 class="text-xs font-bold text-slate-900">${escapeHtml(exp.role || 'Job Title')}</h3>
+                                    <span class="text-[11px] font-medium text-slate-500">${escapeHtml(exp.startDate || '')}</span>
+                                </div>
+                                <div class="flex justify-between items-baseline text-xs text-slate-600 mb-1">
+                                    <span class="font-medium preview-theme-accent">${escapeHtml(exp.company || 'Company')}</span>
+                                    <span class="text-[11px] italic">${escapeHtml(exp.location || '')}</span>
+                                </div>
+                                ${exp.description ? `<p class="text-xs text-slate-700 whitespace-pre-line leading-relaxed pl-2 border-l-2 border-slate-200">${escapeHtml(exp.description)}</p>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderEducationSection() {
+            if (!resumeData.education || resumeData.education.length === 0) return '';
+            return `
+                <div class="section-block">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800 border-b-2 preview-theme-border pb-1 mb-2.5">Education</h2>
+                    <div class="space-y-2">
+                        ${resumeData.education.map(edu => `
+                            <div class="entry-item">
+                                <div class="flex justify-between items-baseline">
+                                    <h3 class="text-xs font-bold text-slate-900">${escapeHtml(edu.degree || 'Degree')}</h3>
+                                    <span class="text-[11px] font-medium text-slate-500">${escapeHtml(edu.gradDate || '')}</span>
+                                </div>
+                                <div class="text-xs text-slate-600">${escapeHtml(edu.school || 'University')}${edu.location ? `, ${escapeHtml(edu.location)}` : ''}</div>
+                                ${edu.details ? `<div class="text-[11px] text-slate-500 italic mt-0.5">${escapeHtml(edu.details)}</div>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSkillsSection() {
+            const { technical, soft, languages } = resumeData.skills || {};
+            if (!technical && !soft && !languages) return '';
+
+            return `
+                <div class="section-block space-y-2">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800 border-b-2 preview-theme-border pb-1 mb-2">Skills & Competencies</h2>
+                    ${technical ? `
+                        <div>
+                            <span class="text-[11px] font-semibold text-slate-700 block">Technical Skills:</span>
+                            <div class="flex flex-wrap gap-1 mt-1">
+                                ${technical.split(',').map(s => `<span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">${escapeHtml(s.trim())}</span>`).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                    ${soft ? `
+                        <div class="mt-1">
+                            <span class="text-[11px] font-semibold text-slate-700 block">Core Competencies:</span>
+                            <span class="text-xs text-slate-600">${escapeHtml(soft)}</span>
+                        </div>
+                    ` : ''}
+                    ${languages ? `
+                        <div class="mt-1">
+                            <span class="text-[11px] font-semibold text-slate-700 block">Languages:</span>
+                            <span class="text-xs text-slate-600">${escapeHtml(languages)}</span>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function renderCertificationsSection() {
+            if (!resumeData.certifications || resumeData.certifications.length === 0) return '';
+            return `
+                <div class="section-block">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800 border-b-2 preview-theme-border pb-1 mb-2">Certifications</h2>
+                    <ul class="list-disc pl-4 space-y-1 text-xs text-slate-700">
+                        ${resumeData.certifications.map(c => `
+                            <li>
+                                <span class="font-semibold text-slate-900">${escapeHtml(c.title)}</span> 
+                                ${c.issuer ? `– <span class="text-slate-600">${escapeHtml(c.issuer)}</span>` : ''}
+                                ${c.year ? ` (${escapeHtml(c.year)})` : ''}
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+        }
+
+        function renderProjectsSection() {
+            if (!resumeData.projects || resumeData.projects.length === 0) return '';
+            return `
+                <div class="section-block">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800 border-b-2 preview-theme-border pb-1 mb-2">Projects</h2>
+                    <div class="space-y-2">
+                        ${resumeData.projects.map(p => `
+                            <div class="entry-item">
+                                <div class="flex justify-between items-baseline">
+                                    <h3 class="text-xs font-bold text-slate-900">${escapeHtml(p.name || 'Project')}</h3>
+                                    ${p.link ? `<span class="text-[11px] preview-theme-accent font-medium">${escapeHtml(p.link)}</span>` : ''}
+                                </div>
+                                ${p.tech ? `<div class="text-[11px] text-slate-500 font-mono">Tech: ${escapeHtml(p.tech)}</div>` : ''}
+                                ${p.description ? `<p class="text-xs text-slate-700 leading-relaxed mt-0.5">${escapeHtml(p.description)}</p>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Utility: Escape HTML characters to prevent XSS
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // ==========================================
+        // 8. PRISTINE PDF EXPORT ENGINE
+        // ==========================================
+        function exportPDF() {
+            const element = document.getElementById('resume-preview-container');
+            if (!element) return;
+
+            showToast('Generating high-resolution vector PDF...');
+
+            // Store original scale transform before capturing
+            const originalTransform = element.style.transform;
+            element.style.transform = 'scale(1)';
+
+            const options = {
+                margin: 0,
+                filename: `${(resumeData.fullName || 'Resume').replace(/\s+/g, '_')}_CV.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, logging: false },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            html2pdf().set(options).from(element).save().then(() => {
+                element.style.transform = originalTransform;
+                showToast('PDF downloaded successfully!');
+            }).catch(err => {
+                element.style.transform = originalTransform;
+                console.error('PDF Generation Error:', err);
+                alert('PDF generation encountered an issue. Falling back to browser print window.');
+                window.print();
+            });
+        }
+
+        // Toast Helper
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+
+            msgEl.innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

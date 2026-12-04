@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Check suspicious URLs with PHISHGUARD's private, client-side URL risk assessment.">
+  <title>PHISHGUARD — Check Before You Click</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="PHISHGUARD home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 36" fill="none"><path d="M16 2.5 28 7v9.2c0 8-5.3 13.8-12 17.3C9.3 30 4 24.2 4 16.2V7l12-4.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m11.5 17 3 3 6.5-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>PHISH<span class="brand-accent">GUARD</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+      <div class="ready-state"><span class="ready-dot"></span><span>CHECKER READY</span></div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero page-width" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> PRIVATE URL RISK CHECK</div>
+        <h1 id="hero-title">Check before<br>you <span class="title-accent">click.</span></h1>
+        <p class="hero-description">Analyze a suspicious URL for common phishing signals before you visit. Your check runs in this browser — the link is never opened.</p>
+        <div class="privacy-note"><span class="lock-icon" aria-hidden="true">⌑</span><span>Local analysis · No link visits · No API keys required</span></div>
+      </div>
+      <div class="hero-graphic" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="graphic-shield">
+          <svg viewBox="0 0 88 100" fill="none"><path d="M44 5 78 18v26c0 22.5-15 39-34 51C25 83 10 66.5 10 44V18L44 5Z" stroke="currentColor" stroke-width="3"/><path d="m29 49 10 10 21-23" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="graphic-label label-top">URL INSPECTION</span>
+        <span class="graphic-label label-bottom">STAY ONE STEP AHEAD</span>
+        <span class="graphic-node node-one"></span><span class="graphic-node node-two"></span>
+      </div>
+    </section>
+
+    <section class="checker-card page-width" aria-labelledby="checker-title">
+      <div class="card-topline">
+        <div><p class="section-kicker">LINK ANALYZER <span class="kicker-divider">/</span> LOCAL HEURISTICS</p><h2 id="checker-title">What link should we check?</h2></div>
+        <span class="local-badge"><span></span> RUNS LOCALLY</span>
+      </div>
+      <form id="url-form" novalidate>
+        <label for="url-input" class="input-label">Paste a URL to inspect</label>
+        <div class="url-input-wrap">
+          <span class="input-link-icon" aria-hidden="true">↗</span>
+          <input id="url-input" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com/page" aria-describedby="input-help input-error">
+          <button type="button" class="icon-button input-clear" id="clear-input" aria-label="Clear URL input" title="Clear input">×</button>
+        </div>
+        <div class="input-meta"><span id="input-help">Include the full link, or enter a domain name.</span><span id="input-error" class="input-error" role="alert"></span></div>
+        <div class="form-actions">
+          <button type="submit" class="button button-primary" id="analyze-button">
+            <span class="button-icon" aria-hidden="true">⌕</span><span>ANALYZE URL</span><span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="button button-quiet" id="sample-button">Try a sample URL <span aria-hidden="true">↗</span></button>
+          <span class="submit-hint"><kbd>Enter</kbd> to analyze</span>
+        </div>
+      </form>
+      <div class="progress-track" id="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+      <p class="external-note"><span aria-hidden="true">i</span> No external reputation service is configured. URLs stay on this device.</p>
+      <label class="external-consent"><input id="external-consent" type="checkbox"><span>Allow sending this URL to a configured reputation proxy (optional). The service may receive the URL; no API keys are stored in this page.</span></label>
+    </section>
+
+    <section class="results-section page-width" id="results-section" aria-live="polite" aria-busy="false" hidden>
+      <div class="results-heading">
+        <div><p class="section-kicker">ANALYSIS REPORT <span class="kicker-divider">/</span> HEURISTIC ASSESSMENT</p><h2>Scan results</h2></div>
+        <div class="result-actions">
+          <button class="button button-outline small-button" type="button" id="copy-report-button">Copy report</button>
+          <button class="button button-outline small-button" type="button" id="export-button">Export .txt</button>
+          <button class="icon-button close-results" type="button" id="clear-results" aria-label="Clear results" title="Clear results">×</button>
+        </div>
+      </div>
+      <div class="result-summary" id="result-summary">
+        <div class="risk-panel">
+          <div class="risk-ring" id="risk-ring" role="img" aria-label="Risk score">
+            <div class="risk-ring-inner"><span class="risk-number" id="risk-score">0</span><span class="risk-out-of">/ 100</span></div>
+          </div>
+          <div class="risk-copy"><span class="risk-label">OVERALL ASSESSMENT</span><span class="risk-status" id="risk-status"></span><p id="risk-explanation"></p></div>
+        </div>
+        <div class="scanned-url-block">
+          <div class="result-label">URL ANALYZED</div>
+          <div class="scanned-url-line"><code id="scanned-url"></code><button class="icon-button copy-url" type="button" id="copy-url-button" aria-label="Copy analyzed URL" title="Copy URL">▣</button></div>
+          <div class="scan-time" id="scan-time"></div>
+          <div class="external-source" id="external-source"></div>
+        </div>
+      </div>
+      <article class="brand-analysis-card" id="brand-analysis-card" aria-labelledby="brand-analysis-title">
+        <div class="brand-analysis-heading">
+          <div><p class="section-kicker">DOMAIN IDENTITY HEURISTICS</p><h3 id="brand-analysis-title">BRAND IMPERSONATION ANALYSIS</h3></div>
+          <span class="brand-result-state" id="brand-result-state">ANALYZING</span>
+        </div>
+        <div class="brand-analysis-grid">
+          <div><span class="result-label">DETECTED BRAND</span><strong id="brand-result-name">—</strong></div>
+          <div><span class="result-label">OFFICIAL DOMAIN</span><strong id="brand-official-domain">—</strong></div>
+          <div><span class="result-label">SUBMITTED DOMAIN</span><strong id="brand-submitted-domain">—</strong></div>
+          <div><span class="result-label">SIMILARITY</span><strong id="brand-similarity">—</strong></div>
+        </div>
+        <div class="brand-analysis-detail">
+          <div><span class="result-label">MATCHING DETECTION PATTERNS</span><ul id="brand-matching-patterns" class="brand-pattern-list"></ul></div>
+          <div><span class="result-label">DOMAIN OWNERSHIP BOUNDARY</span><p id="brand-boundary"></p></div>
+          <div><span class="result-label">RECOMMENDED ACTION</span><p id="brand-recommendation"></p></div>
+        </div>
+        <p class="brand-caveat">Similarity is a heuristic, not evidence of domain ownership or malicious intent. Verify domains using a trusted source.</p>
+      </article>
+      <div class="result-grid">
+        <article class="result-card domain-card">
+          <div class="result-label">DOMAIN DETAILS</div>
+          <dl class="domain-details">
+            <div><dt>Hostname</dt><dd id="domain-host">—</dd></div>
+            <div><dt>Protocol</dt><dd id="domain-protocol">—</dd></div>
+            <div><dt>URL validity</dt><dd id="domain-validity">—</dd></div>
+          </dl>
+        </article>
+        <article class="result-card checks-card">
+          <div class="checks-card-heading"><div><div class="result-label">SECURITY CHECKS</div><h3 id="check-count">Checks</h3></div><span class="checks-legend">Local heuristics</span></div>
+          <div class="checks-list" id="checks-list"></div>
+        </article>
+      </div>
+      <div class="result-disclaimer"><span class="disclaimer-icon" aria-hidden="true">!</span><p id="assessment-disclaimer">Assessment is based on local heuristics only. A low-risk score does not guarantee a website is safe.</p></div>
+      <div class="results-bottom"><p>Found something unexpected? Use caution and verify the address through a trusted source.</p><button class="button button-quiet" id="analyze-another" type="button">Analyze another URL <span aria-hidden="true">→</span></button></div>
+    </section>
+
+    <section class="history-section page-width" aria-labelledby="history-title">
+      <div class="history-heading"><div><p class="section-kicker">ON THIS DEVICE</p><h2 id="history-title">Recent scans</h2></div><button class="text-button" type="button" id="clear-history">Clear history <span aria-hidden="true">×</span></button></div>
+      <div class="history-empty" id="history-empty"><span class="history-empty-icon" aria-hidden="true">◷</span><span>Your recent scans will appear here. Scan history is stored only in this browser.</span></div>
+      <ul class="history-list" id="history-list" aria-label="Recent URL scans"></ul>
+    </section>
+
+    <section class="info-section page-width" id="how-it-works">
+      <div class="info-heading"><p class="section-kicker">A SECOND LOOK, BEFORE THE CLICK</p><h2>How PHISHGUARD works</h2><p>We check a set of independent URL patterns and combine their weights into a preliminary risk score.</p></div>
+      <div class="info-grid">
+        <article class="info-card"><span class="info-number">01</span><h3>Inspect the structure</h3><p>Check protocol, hostname, subdomains, URL length, IP addresses, encoding and other structural signals.</p></article>
+        <article class="info-card"><span class="info-number">02</span><h3>Look for patterns</h3><p>Review known shorteners, suspicious terms, risky extensions and possible brand impersonation.</p></article>
+        <article class="info-card"><span class="info-number">03</span><h3>Weigh the signals</h3><p>Each distinct finding adds a bounded weight. No single keyword or missing HTTPS alone proves phishing.</p></article>
+      </div>
+    </section>
+
+    <section class="brand-database-section page-width" id="protected-brands" aria-labelledby="brand-database-title">
+      <div class="brand-database-heading">
+        <div><p class="section-kicker">LOCAL REFERENCE CATALOG</p><h2 id="brand-database-title">PROTECTED BRAND DATABASE</h2><p>Browse known brand domains and the detection techniques used for local comparisons. Synthetic cases use reserved <code>.test</code> names and are displayed as text only.</p></div>
+        <div class="brand-database-count"><strong id="brand-count">60</strong><span>BRANDS</span><strong id="brand-rule-count">720</strong><span>RULES</span></div>
+      </div>
+      <div class="brand-database-controls">
+        <label class="sr-only" for="brand-search">Search protected brands</label>
+        <input id="brand-search" type="search" placeholder="Search brand or domain…" autocomplete="off">
+        <label class="sr-only" for="brand-category">Filter by category</label>
+        <select id="brand-category"><option value="">All categories</option></select>
+      </div>
+      <p class="brand-database-empty" id="brand-database-empty" hidden>No protected brands match this search.</p>
+      <div class="brand-database-list" id="brand-database-list"></div>
+    </section>
+
+    <section class="about-strip page-width" id="about">
+      <div class="about-icon" aria-hidden="true">i</div>
+      <div><h2>Built for a safer first click.</h2><p>PHISHGUARD is a lightweight, browser-based helper. It never visits the URL, and its local checks are not a substitute for trusted threat intelligence.</p></div>
+      <span class="about-tag">NO TRACKING BY DESIGN</span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner page-width">
+      <div class="footer-brand"><span class="footer-shield" aria-hidden="true">◇</span><div><strong>PHISHGUARD <span>|</span> Stay Alert. Stay Secure.</strong><p>Designed &amp; Developed by <b>ALYAN YOUSAFZAI</b></p></div></div>
+      <p class="copyright">© 2026 PHISHGUARD. All rights reserved.</p>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
