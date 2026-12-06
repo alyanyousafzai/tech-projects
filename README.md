@@ -5,7 +5,8 @@ Static portfolio landing page for the applications in this directory. The portal
 ## Project routes
 
 - `/password-strenght-checker/` redirects to the existing `password-strength-checker/` folder. The requested URL contains a spelling mismatch; the original project folder is preserved.
-- `/resumepulse/` redirects to the existing `ResumePulse/` folder. `_redirects` provides the lowercase alias on Netlify and Cloudflare Pages.
+- The project card links directly to `/ResumePulse/`, preserving the published folder's casing on case-sensitive hosts.
+- `/reumepulse/` (the misspelled URL) redirects to `/ResumePulse/` through a static alias page, so it works even when the host ignores `_redirects`. `_redirects` also provides permanent redirects on Netlify and Cloudflare Pages.
 - `/pishguard/` loads the existing `pishguard/` folder directly.
 
 All three applications have static HTML entry points and no required backend or build process. ResumePulse loads Tailwind CSS, Font Awesome, Google Fonts, and html2pdf.js from external CDNs. PishGuard's optional external reputation check is not configured; its local URL checks remain available.
@@ -18,6 +19,6 @@ Existing issue found during browser verification: ResumePulse raises a `Referenc
 
 Publish this directory as the static site's document root and connect `projects.alyanyousafzai.com` to that site's hosting provider. Configure the provider's DNS instructions for the subdomain, then enable HTTPS. Keep the directory structure intact so the project routes, relative assets, and redirect pages resolve correctly. No domain or DNS changes are made by this project.
 
-Netlify and Cloudflare Pages support the included `_redirects` file. On another host, add an equivalent permanent redirect from `/resumepulse/` to `/ResumePulse/` (and preserve the existing directory casing) if that host uses case-sensitive paths. No build command is needed.
+Netlify and Cloudflare Pages support the included `_redirects` file. The `/reumepulse/` static alias also works on hosts that ignore it. Keep the existing `ResumePulse/` directory casing because some hosts use case-sensitive paths. No build command is needed.
 
 The GitHub profile links are intentionally hidden until a verified profile is configured: set `GITHUB_PROFILE_URL` in `assets/js/main.js` to the actual profile URL.

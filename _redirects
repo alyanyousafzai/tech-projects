@@ -1,3 +1,6 @@
 /resumepulse /ResumePulse/ 301
 /resumepulse/ /ResumePulse/ 301
 /resumepulse/* /ResumePulse/:splat 301
+/reumepulse /ResumePulse/ 301
+/reumepulse/ /ResumePulse/ 301
+/reumepulse/* /ResumePulse/:splat 301

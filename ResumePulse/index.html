@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<html lang="en" class="h-full bg-[#f1f1ed] text-slate-700">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -57,7 +57,7 @@
     <style>
         /* CSS Variables for Dynamic Color Theme */
         :root {
-            --accent-color: #09090b;
+            --accent-color: #4b5563;
             --accent-color-light: #f4f4f5;
             --resume-font: 'Inter', sans-serif;
             --resume-density-pad: 0.75rem;
@@ -139,14 +139,130 @@
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #090a0f;
+            background: #ecece7;
         }
         ::-webkit-scrollbar-thumb {
-            background: #282c3c;
+            background: #babdb5;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #383e54;
+            background: #9da198;
+        }
+
+        /* Off-white / graphite glass application theme */
+        body.glass-theme {
+            background:
+                radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.95), transparent 28rem),
+                radial-gradient(circle at 88% 18%, rgba(203, 213, 225, 0.22), transparent 30rem),
+                linear-gradient(145deg, #f4f4f0 0%, #ecece7 100%);
+            color: #35383a;
+        }
+
+        .glass-theme .bg-obsidian-950 {
+            background-color: rgba(250, 250, 247, 0.82) !important;
+        }
+        .glass-theme .bg-obsidian-900 {
+            background-color: rgba(247, 247, 243, 0.78) !important;
+        }
+        .glass-theme .bg-obsidian-850,
+        .glass-theme .bg-obsidian-800 {
+            background-color: rgba(235, 236, 232, 0.82) !important;
+        }
+        .glass-theme .bg-obsidian-700 {
+            background-color: rgba(215, 216, 210, 0.82) !important;
+        }
+        .glass-theme .bg-obsidian-600 {
+            background-color: rgba(196, 198, 192, 0.88) !important;
+        }
+        .glass-theme [class*="bg-obsidian-950"],
+        .glass-theme [class*="bg-obsidian-900"] {
+            background-color: rgba(247, 247, 243, 0.82) !important;
+        }
+        .glass-theme [class*="bg-obsidian-850"],
+        .glass-theme [class*="bg-obsidian-800"],
+        .glass-theme [class*="bg-obsidian-700"],
+        .glass-theme [class*="bg-obsidian-600"] {
+            background-color: rgba(235, 236, 232, 0.82) !important;
+        }
+
+        .glass-theme .border-obsidian-800,
+        .glass-theme .border-obsidian-700,
+        .glass-theme .border-obsidian-600 {
+            border-color: rgba(145, 148, 142, 0.28) !important;
+        }
+
+        .glass-theme header,
+        .glass-theme #column-form,
+        .glass-theme #preview-viewport-wrapper,
+        .glass-theme footer,
+        .glass-theme .ad-container,
+        .glass-theme [id^="step-panel"] .bg-obsidian-950 {
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .glass-theme header {
+            background: rgba(250, 250, 247, 0.78) !important;
+            box-shadow: 0 8px 30px rgba(74, 79, 73, 0.08);
+        }
+        .glass-theme #column-form,
+        .glass-theme #preview-viewport-wrapper,
+        .glass-theme footer .bg-obsidian-950,
+        .glass-theme footer .bg-obsidian-900 {
+            box-shadow: 0 18px 45px rgba(89, 92, 86, 0.10), inset 0 1px rgba(255, 255, 255, 0.72);
+        }
+
+        .glass-theme .text-white {
+            color: #35383a !important;
+        }
+        .glass-theme .text-slate-200 {
+            color: #55585a !important;
+        }
+        .glass-theme .text-slate-300,
+        .glass-theme .text-slate-400 {
+            color: #74777a !important;
+        }
+        .glass-theme .text-slate-500 {
+            color: #8b8e91 !important;
+        }
+        .glass-theme .text-slate-600 {
+            color: #62666a !important;
+        }
+        .glass-theme .bg-white {
+            background-color: rgba(255, 255, 252, 0.92) !important;
+        }
+        .glass-theme .text-black {
+            color: #34373a !important;
+        }
+        .glass-theme input,
+        .glass-theme textarea,
+        .glass-theme select {
+            transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+        }
+        .glass-theme input:focus,
+        .glass-theme textarea:focus,
+        .glass-theme select:focus {
+            box-shadow: 0 0 0 3px rgba(113, 119, 112, 0.10);
+        }
+        .glass-theme ::placeholder {
+            color: #a1a39f !important;
+        }
+        .glass-theme .bg-red-950\/40,
+        .glass-theme .hover\:bg-red-900\/60:hover {
+            background-color: rgba(244, 235, 233, 0.82) !important;
+        }
+
+        .glass-theme .paper-preview .text-slate-800 {
+            color: #1f2937 !important;
+        }
+        .glass-theme .paper-preview .text-slate-900 {
+            color: #111827 !important;
+        }
+        .glass-theme .paper-preview .text-slate-700 {
+            color: #374151 !important;
+        }
+        .glass-theme .paper-preview .text-slate-500 {
+            color: #6b7280 !important;
         }
 
         /* Media Print Rules */
@@ -173,7 +289,7 @@
         }
     </style>
 </head>
-<body class="bg-obsidian-950 text-slate-200 flex flex-col min-h-screen selection:bg-slate-700 selection:text-white">
+<body class="glass-theme bg-obsidian-950 text-slate-700 flex flex-col min-h-screen selection:bg-slate-300 selection:text-slate-900">
 
     <!-- Top Navbar Header -->
     <header class="bg-obsidian-900/90 backdrop-blur-md border-b border-obsidian-700 sticky top-0 z-40 no-print shadow-md">
@@ -305,7 +421,7 @@
                             </label>
                         </div>
 
-                        <div id="photo-upload-container" class="hidden pt-2 border-t border-obsidian-700">
+                        <div id="photo-upload-container" class="pt-2 border-t border-obsidian-700">
                             <label class="block text-xs font-medium text-slate-300 mb-1">Upload Photo (Max 2MB, 3:4 Crop)</label>
                             <input type="file" id="input-photoFile" accept="image/*" onchange="handlePhotoUpload(event)" class="block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-obsidian-800 file:text-slate-200 hover:file:bg-obsidian-700">
                         </div>
@@ -410,7 +526,7 @@
                     <div>
                         <label class="block text-xs font-medium text-slate-300 mb-2">Accent Color</label>
                         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-                            <button onclick="setAccentColor('#09090b')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-zinc-900 border border-white/40 hover:scale-105 transition-transform" title="Obsidian Black"></button>
+                            <button onclick="setAccentColor('#4b5563')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-zinc-600 border border-white/40 hover:scale-105 transition-transform" title="Graphite Gray"></button>
                             <button onclick="setAccentColor('#2563eb')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-600 hover:scale-105 transition-transform"></button>
                             <button onclick="setAccentColor('#0d9488')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-teal-600 hover:scale-105 transition-transform"></button>
                             <button onclick="setAccentColor('#059669')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-600 hover:scale-105 transition-transform"></button>
@@ -571,6 +687,64 @@
         // ==========================================
         const STORAGE_KEY = 'resumepulse_user_data_2026';
 
+        function createEmptyResumeData() {
+            return {
+                fullName: '',
+                jobTitle: '',
+                email: '',
+                phone: '',
+                location: '',
+                website: '',
+                summary: '',
+                includePhoto: false,
+                photoUrl: '',
+                template: 'modern',
+                accentColor: '#4b5563',
+                fontPairing: 'Inter',
+                density: 2,
+                experiences: [],
+                education: [],
+                skills: { technical: '', soft: '', languages: '' },
+                certifications: [],
+                projects: []
+            };
+        }
+
+        const samplePreset = {
+            ...createEmptyResumeData(),
+            fullName: 'Alex Morgan',
+            jobTitle: 'Senior Software Engineer',
+            email: 'alex.morgan@example.com',
+            phone: '+1 (555) 019-2834',
+            location: 'San Francisco, CA',
+            website: 'linkedin.com/in/alexmorgan',
+            summary: 'Results-driven software engineer with 7+ years of experience building reliable, user-focused web applications. Skilled at leading cross-functional teams, improving system performance, and delivering measurable product outcomes.',
+            experiences: [{
+                id: 'experience-sample',
+                role: 'Senior Software Engineer',
+                company: 'Northstar Technologies',
+                location: 'San Francisco, CA',
+                startDate: '2021 - Present',
+                description: 'Led delivery of customer-facing product features used by 100k+ users.\nImproved API response times by 35% through targeted performance work.'
+            }],
+            education: [{
+                id: 'education-sample',
+                degree: 'B.S. Computer Science',
+                school: 'University of California, Berkeley',
+                location: 'Berkeley, CA',
+                gradDate: '2017',
+                details: 'Focus in distributed systems and human-computer interaction'
+            }],
+            skills: {
+                technical: 'JavaScript, TypeScript, React, Node.js, AWS',
+                soft: 'Technical Leadership, Collaboration, Problem Solving',
+                languages: 'English (Native)'
+            },
+            certifications: [],
+            projects: []
+        };
+
+        let resumeData = createEmptyResumeData();
         let currentWizardStep = 1;
         let currentZoomLevel = 1.0;
         let isUserManualZoom = false;
@@ -629,23 +803,42 @@
                 showToast('Progress auto-saved');
             } catch (e) {
                 console.error('Failed to save to localStorage', e);
+                showToast('Autosave unavailable; check browser storage settings');
             }
         }
 
+        function normalizeResumeData(data) {
+            const defaults = createEmptyResumeData();
+            const source = data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+            const normalizeEntries = (entries, prefix) => Array.isArray(entries)
+                ? entries.filter(entry => entry && typeof entry === 'object').map((entry, index) => ({
+                    ...entry,
+                    id: entry.id || `${prefix}-${index + 1}-${Date.now()}`
+                }))
+                : [];
+
+            return {
+                ...defaults,
+                ...source,
+                skills: { ...defaults.skills, ...(source.skills && typeof source.skills === 'object' ? source.skills : {}) },
+                experiences: normalizeEntries(source.experiences, 'experience'),
+                education: normalizeEntries(source.education, 'education'),
+                certifications: normalizeEntries(source.certifications, 'certification'),
+                projects: normalizeEntries(source.projects, 'project')
+            };
+        }
+
         function loadFromLocalStorage() {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            if (saved) {
-                try {
-                    resumeData = JSON.parse(saved);
-                    populateFormInputs();
-                } catch (e) {
-                    console.error('Failed to parse localStorage', e);
-                }
-            } else {
-                // Populate default sample if empty
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                resumeData = saved
+                    ? normalizeResumeData(JSON.parse(saved))
+                    : JSON.parse(JSON.stringify(samplePreset));
+            } catch (e) {
+                console.error('Failed to load saved resume data', e);
                 resumeData = JSON.parse(JSON.stringify(samplePreset));
-                populateFormInputs();
             }
+            populateFormInputs();
         }
 
         function populateFormInputs() {
@@ -658,20 +851,19 @@
             document.getElementById('input-summary').value = resumeData.summary || '';
             
             document.getElementById('input-togglePhoto').checked = resumeData.includePhoto || false;
-            document.getElementById('photo-upload-container').classList.toggle('hidden', !resumeData.includePhoto);
 
             document.getElementById('input-techSkills').value = resumeData.skills?.technical || '';
             document.getElementById('input-softSkills').value = resumeData.skills?.soft || '';
             document.getElementById('input-languages').value = resumeData.skills?.languages || '';
 
+            photoDataBase64 = resumeData.photoUrl || '';
+
             document.getElementById('input-fontSelect').value = resumeData.fontPairing || 'Inter';
             document.getElementById('input-density').value = resumeData.density || 2;
-            
-            if (resumeData.photoUrl) {
-                photoDataBase64 = resumeData.photoUrl;
-            }
-
-            setAccentColor(resumeData.accentColor || '#2563eb', false);
+            document.getElementById('input-accentCustom').value = resumeData.accentColor || '#4b5563';
+            setAccentColor(resumeData.accentColor || '#4b5563', false);
+            setFontPairing(resumeData.fontPairing || 'Inter', false);
+            setDensity(resumeData.density || 2, false);
             setTemplate(resumeData.template || 'modern', false);
         }
 
@@ -686,26 +878,7 @@
         function confirmReset() {
             if (confirm('Are you sure you want to reset all form fields and clear your saved resume data?')) {
                 localStorage.removeItem(STORAGE_KEY);
-                resumeData = {
-                    fullName: '',
-                    jobTitle: '',
-                    email: '',
-                    phone: '',
-                    location: '',
-                    website: '',
-                    summary: '',
-                    includePhoto: false,
-                    photoUrl: '',
-                    template: 'modern',
-                    accentColor: '#2563eb',
-                    fontPairing: 'Inter',
-                    density: 2,
-                    experiences: [],
-                    education: [],
-                    skills: { technical: '', soft: '', languages: '' },
-                    certifications: [],
-                    projects: []
-                };
+                resumeData = createEmptyResumeData();
                 photoDataBase64 = '';
                 populateFormInputs();
                 renderWizardEntries();
@@ -747,6 +920,8 @@
             const nextStep = currentWizardStep + direction;
             if (nextStep >= 1 && nextStep <= 5) {
                 setWizardStep(nextStep);
+            } else if (direction > 0 && currentWizardStep === 5 && window.matchMedia('(max-width: 1023px)').matches) {
+                switchMobileTab('preview');
             }
         }
 
@@ -792,6 +967,7 @@
         // --- Experience Stackable Inputs for Responsive Mobile Grids ---
         function renderExperienceList() {
             const container = document.getElementById('experience-list-container');
+            if (!container) return;
             container.innerHTML = '';
             
             if (resumeData.experiences.length === 0) {
@@ -821,9 +997,107 @@
             });
         }
 
+        function renderEducationList() {
+            const container = document.getElementById('education-list-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (resumeData.education.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic">No education entries added yet. Click "Add Education" above.</p>`;
+                return;
+            }
+
+            resumeData.education.forEach((education, index) => {
+                const card = document.createElement('div');
+                card.className = 'p-3.5 bg-obsidian-950 border border-obsidian-700 rounded-xl space-y-3 relative group';
+                card.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-slate-300">Education #${index + 1}</span>
+                        <button onclick="removeEducationEntry('${education.id}')" class="text-xs text-red-400 hover:text-red-300 font-medium py-1 px-2 rounded">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Remove
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <input type="text" value="${escapeHtml(education.degree || '')}" oninput="updateEducationField('${education.id}', 'degree', this.value)" placeholder="Degree or qualification" class="px-3 py-1.5 bg-obsidian-900 border border-obsidian-700 rounded-lg text-xs text-white">
+                        <input type="text" value="${escapeHtml(education.school || '')}" oninput="updateEducationField('${education.id}', 'school', this.value)" placeholder="School or institution" class="px-3 py-1.5 bg-obsidian-900 border border-obsidian-700 rounded-lg text-xs text-white">
+                        <input type="text" value="${escapeHtml(education.location || '')}" oninput="updateEducationField('${education.id}', 'location', this.value)" placeholder="Location" class="px-3 py-1.5 bg-obsidian-900 border border-obsidian-700 rounded-lg text-xs text-white">
+                        <input type="text" value="${escapeHtml(education.gradDate || '')}" oninput="updateEducationField('${education.id}', 'gradDate', this.value)" placeholder="Graduation date" class="px-3 py-1.5 bg-obsidian-900 border border-obsidian-700 rounded-lg text-xs text-white">
+                    </div>
+                    <textarea rows="2" oninput="updateEducationField('${education.id}', 'details', this.value)" placeholder="Additional details, honors, or coursework" class="w-full px-3 py-1.5 bg-obsidian-900 border border-obsidian-700 rounded-lg text-xs text-white">${escapeHtml(education.details || '')}</textarea>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function createEntryId(prefix) {
+            return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+        }
+
+        function renderWizardEntries() {
+            renderExperienceList();
+            renderEducationList();
+            renderCertList();
+            renderProjectList();
+        }
+
+        function addExperienceEntry() {
+            resumeData.experiences.push({
+                id: createEntryId('experience'),
+                role: '',
+                company: '',
+                location: '',
+                startDate: '',
+                description: ''
+            });
+            renderExperienceList();
+            updateResumeData();
+        }
+
+        function updateExpField(id, key, value) {
+            const experience = resumeData.experiences.find(item => item.id === id);
+            if (experience) {
+                experience[key] = value;
+                updateResumeData();
+            }
+        }
+
+        function removeExperienceEntry(id) {
+            resumeData.experiences = resumeData.experiences.filter(item => item.id !== id);
+            renderExperienceList();
+            updateResumeData();
+        }
+
+        function addEducationEntry() {
+            resumeData.education.push({
+                id: createEntryId('education'),
+                degree: '',
+                school: '',
+                location: '',
+                gradDate: '',
+                details: ''
+            });
+            renderEducationList();
+            updateResumeData();
+        }
+
+        function updateEducationField(id, key, value) {
+            const education = resumeData.education.find(item => item.id === id);
+            if (education) {
+                education[key] = value;
+                updateResumeData();
+            }
+        }
+
+        function removeEducationEntry(id) {
+            resumeData.education = resumeData.education.filter(item => item.id !== id);
+            renderEducationList();
+            updateResumeData();
+        }
+
         // --- Certifications Responsive Grid ---
         function renderCertList() {
             const container = document.getElementById('cert-list-container');
+            if (!container) return;
             container.innerHTML = '';
             resumeData.certifications.forEach(cert => {
                 const div = document.createElement('div');
@@ -861,6 +1135,7 @@
         // --- Projects ---
         function renderProjectList() {
             const container = document.getElementById('project-list-container');
+            if (!container) return;
             container.innerHTML = '';
             resumeData.projects.forEach(proj => {
                 const div = document.createElement('div');
@@ -906,7 +1181,6 @@
         function togglePhotoUpload() {
             const isChecked = document.getElementById('input-togglePhoto').checked;
             resumeData.includePhoto = isChecked;
-            document.getElementById('photo-upload-container').classList.toggle('hidden', !isChecked);
             updateResumeData();
         }
 
@@ -925,6 +1199,8 @@
             reader.onload = function (e) {
                 photoDataBase64 = e.target.result;
                 resumeData.photoUrl = photoDataBase64;
+                resumeData.includePhoto = true;
+                document.getElementById('input-togglePhoto').checked = true;
                 updateResumeData();
                 showToast('Photo uploaded successfully');
             };
