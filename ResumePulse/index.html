@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-[#f1f1ed] text-slate-700">
+<html lang="en" class="h-full bg-[#f3f1ec] text-[#373632]">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,12 +28,12 @@
                             700: '#09090b',
                         },
                         obsidian: {
-                            950: '#090a0f',
-                            900: '#111319',
-                            850: '#171922',
-                            800: '#1e212d',
-                            700: '#282c3c',
-                            600: '#383e54',
+                            950: '#171613',
+                            900: '#201f1b',
+                            850: '#292824',
+                            800: '#34322e',
+                            700: '#45433e',
+                            600: '#625f58',
                         }
                     },
                     fontFamily: {
@@ -57,8 +57,8 @@
     <style>
         /* CSS Variables for Dynamic Color Theme */
         :root {
-            --accent-color: #4b5563;
-            --accent-color-light: #f4f4f5;
+            --accent-color: #4a4844;
+            --accent-color-light: #f3f1ec;
             --resume-font: 'Inter', sans-serif;
             --resume-density-pad: 0.75rem;
             --resume-density-gap: 0.75rem;
@@ -149,120 +149,172 @@
             background: #9da198;
         }
 
-        /* Off-white / graphite glass application theme */
-        body.glass-theme {
+        /* Warm minimal flow application theme */
+        body.flow-theme {
+            position: relative;
+            isolation: isolate;
             background:
-                radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.95), transparent 28rem),
-                radial-gradient(circle at 88% 18%, rgba(203, 213, 225, 0.22), transparent 30rem),
-                linear-gradient(145deg, #f4f4f0 0%, #ecece7 100%);
-            color: #35383a;
+                radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.95), transparent 30rem),
+                radial-gradient(circle at 88% 18%, rgba(190, 179, 160, 0.18), transparent 32rem),
+                #f3f1ec;
+            color: #373632;
         }
 
-        .glass-theme .bg-obsidian-950 {
-            background-color: rgba(250, 250, 247, 0.82) !important;
-        }
-        .glass-theme .bg-obsidian-900 {
-            background-color: rgba(247, 247, 243, 0.78) !important;
-        }
-        .glass-theme .bg-obsidian-850,
-        .glass-theme .bg-obsidian-800 {
-            background-color: rgba(235, 236, 232, 0.82) !important;
-        }
-        .glass-theme .bg-obsidian-700 {
-            background-color: rgba(215, 216, 210, 0.82) !important;
-        }
-        .glass-theme .bg-obsidian-600 {
-            background-color: rgba(196, 198, 192, 0.88) !important;
-        }
-        .glass-theme [class*="bg-obsidian-950"],
-        .glass-theme [class*="bg-obsidian-900"] {
-            background-color: rgba(247, 247, 243, 0.82) !important;
-        }
-        .glass-theme [class*="bg-obsidian-850"],
-        .glass-theme [class*="bg-obsidian-800"],
-        .glass-theme [class*="bg-obsidian-700"],
-        .glass-theme [class*="bg-obsidian-600"] {
-            background-color: rgba(235, 236, 232, 0.82) !important;
+        body.flow-theme::before {
+            content: "";
+            position: fixed;
+            inset: -20%;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(181, 116, 82, 0.09), transparent 26%),
+                radial-gradient(circle at 78% 68%, rgba(110, 121, 82, 0.08), transparent 24%);
+            background-size: 120% 120%;
+            animation: ambient-flow 18s ease-in-out infinite alternate;
         }
 
-        .glass-theme .border-obsidian-800,
-        .glass-theme .border-obsidian-700,
-        .glass-theme .border-obsidian-600 {
-            border-color: rgba(145, 148, 142, 0.28) !important;
+        .flow-theme .bg-obsidian-950 {
+            background-color: #f8f7f3 !important;
+        }
+        .flow-theme .bg-obsidian-900 {
+            background-color: #f1efea !important;
+        }
+        .flow-theme .bg-obsidian-850,
+        .flow-theme .bg-obsidian-800 {
+            background-color: #e7e4dd !important;
+        }
+        .flow-theme .bg-obsidian-700 {
+            background-color: #d9d5cd !important;
+        }
+        .flow-theme .bg-obsidian-600 {
+            background-color: #bbb6ac !important;
         }
 
-        .glass-theme header,
-        .glass-theme #column-form,
-        .glass-theme #preview-viewport-wrapper,
-        .glass-theme footer,
-        .glass-theme .ad-container,
-        .glass-theme [id^="step-panel"] .bg-obsidian-950 {
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+        .flow-theme .border-obsidian-800,
+        .flow-theme .border-obsidian-700,
+        .flow-theme .border-obsidian-600 {
+            border-color: rgba(74, 72, 68, 0.18) !important;
         }
 
-        .glass-theme header {
-            background: rgba(250, 250, 247, 0.78) !important;
-            box-shadow: 0 8px 30px rgba(74, 79, 73, 0.08);
-        }
-        .glass-theme #column-form,
-        .glass-theme #preview-viewport-wrapper,
-        .glass-theme footer .bg-obsidian-950,
-        .glass-theme footer .bg-obsidian-900 {
-            box-shadow: 0 18px 45px rgba(89, 92, 86, 0.10), inset 0 1px rgba(255, 255, 255, 0.72);
+        .flow-theme header,
+        .flow-theme #column-form,
+        .flow-theme #preview-viewport-wrapper,
+        .flow-theme footer,
+        .flow-theme .ad-container {
+            background-color: rgba(248, 247, 243, 0.94) !important;
         }
 
-        .glass-theme .text-white {
-            color: #35383a !important;
-        }
-        .glass-theme .text-slate-200 {
-            color: #55585a !important;
-        }
-        .glass-theme .text-slate-300,
-        .glass-theme .text-slate-400 {
-            color: #74777a !important;
-        }
-        .glass-theme .text-slate-500 {
-            color: #8b8e91 !important;
-        }
-        .glass-theme .text-slate-600 {
-            color: #62666a !important;
-        }
-        .glass-theme .bg-white {
-            background-color: rgba(255, 255, 252, 0.92) !important;
-        }
-        .glass-theme .text-black {
-            color: #34373a !important;
-        }
-        .glass-theme input,
-        .glass-theme textarea,
-        .glass-theme select {
-            transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
-        }
-        .glass-theme input:focus,
-        .glass-theme textarea:focus,
-        .glass-theme select:focus {
-            box-shadow: 0 0 0 3px rgba(113, 119, 112, 0.10);
-        }
-        .glass-theme ::placeholder {
-            color: #a1a39f !important;
-        }
-        .glass-theme .bg-red-950\/40,
-        .glass-theme .hover\:bg-red-900\/60:hover {
-            background-color: rgba(244, 235, 233, 0.82) !important;
+        .flow-theme header {
+            box-shadow: 0 1px 0 rgba(74, 72, 68, 0.10);
         }
 
-        .glass-theme .paper-preview .text-slate-800 {
-            color: #1f2937 !important;
+        .flow-theme #column-form,
+        .flow-theme #preview-viewport-wrapper,
+        .flow-theme footer,
+        .flow-theme .ad-container {
+            box-shadow: 0 12px 35px rgba(74, 72, 68, 0.07);
         }
-        .glass-theme .paper-preview .text-slate-900 {
-            color: #111827 !important;
+
+        .flow-theme #column-form {
+            position: relative;
+            overflow: hidden;
         }
-        .glass-theme .paper-preview .text-slate-700 {
-            color: #374151 !important;
+
+        .flow-theme #column-form::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto auto 0;
+            width: 38%;
+            height: 2px;
+            background: #a36c50;
+            animation: flow-line 5.5s ease-in-out infinite;
         }
-        .glass-theme .paper-preview .text-slate-500 {
-            color: #6b7280 !important;
+
+        .flow-theme .text-white {
+            color: #373632 !important;
+        }
+        .flow-theme .text-slate-200 {
+            color: #55524d !important;
+        }
+        .flow-theme .text-slate-300,
+        .flow-theme .text-slate-400 {
+            color: #74716b !important;
+        }
+        .flow-theme .text-slate-500 {
+            color: #8d8981 !important;
+        }
+        .flow-theme .text-slate-600 {
+            color: #625f58 !important;
+        }
+        .flow-theme .bg-white {
+            background-color: #fffefa !important;
+        }
+        .flow-theme .text-black {
+            color: #373632 !important;
+        }
+
+        .flow-theme input,
+        .flow-theme textarea,
+        .flow-theme select,
+        .flow-theme button {
+            transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease, transform 180ms ease;
+        }
+
+        .flow-theme input:focus,
+        .flow-theme textarea:focus,
+        .flow-theme select:focus {
+            box-shadow: 0 0 0 3px rgba(163, 108, 80, 0.12);
+        }
+
+        .flow-theme button:not(:disabled):hover {
+            transform: translateY(-1px);
+        }
+
+        .flow-theme .wizard-tab.bg-obsidian-800 {
+            background-color: #373632 !important;
+            color: #fffefa !important;
+        }
+
+        .flow-theme .wizard-tab.bg-obsidian-800 span {
+            background-color: #fffefa !important;
+            color: #373632 !important;
+        }
+
+        .flow-theme ::placeholder {
+            color: #a39f96 !important;
+        }
+
+        .flow-theme .paper-preview .text-slate-800 {
+            color: #242321 !important;
+        }
+        .flow-theme .paper-preview .text-slate-900 {
+            color: #171613 !important;
+        }
+        .flow-theme .paper-preview .text-slate-700 {
+            color: #3f3d39 !important;
+        }
+        .flow-theme .paper-preview .text-slate-500 {
+            color: #6f6b64 !important;
+        }
+        .flow-theme .paper-preview .text-white {
+            color: #fffefa !important;
+        }
+
+        @keyframes ambient-flow {
+            0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+            100% { transform: translate3d(2%, 1%, 0) scale(1.06); }
+        }
+
+        @keyframes flow-line {
+            0%, 100% { transform: translateX(-110%); }
+            50% { transform: translateX(260%); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body.flow-theme::before,
+            .flow-theme #column-form::before {
+                animation: none;
+            }
         }
 
         /* Media Print Rules */
@@ -289,7 +341,7 @@
         }
     </style>
 </head>
-<body class="glass-theme bg-obsidian-950 text-slate-700 flex flex-col min-h-screen selection:bg-slate-300 selection:text-slate-900">
+<body class="flow-theme bg-obsidian-950 text-slate-700 flex flex-col min-h-screen selection:bg-[#d9d4ca] selection:text-[#373632]">
 
     <!-- Top Navbar Header -->
     <header class="bg-obsidian-900/90 backdrop-blur-md border-b border-obsidian-700 sticky top-0 z-40 no-print shadow-md">
@@ -526,12 +578,12 @@
                     <div>
                         <label class="block text-xs font-medium text-slate-300 mb-2">Accent Color</label>
                         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-                            <button onclick="setAccentColor('#4b5563')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-zinc-600 border border-white/40 hover:scale-105 transition-transform" title="Graphite Gray"></button>
-                            <button onclick="setAccentColor('#2563eb')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-600 hover:scale-105 transition-transform"></button>
-                            <button onclick="setAccentColor('#0d9488')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-teal-600 hover:scale-105 transition-transform"></button>
-                            <button onclick="setAccentColor('#059669')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-600 hover:scale-105 transition-transform"></button>
-                            <button onclick="setAccentColor('#7c3aed')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-purple-600 hover:scale-105 transition-transform"></button>
-                            <button onclick="setAccentColor('#dc2626')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-red-600 hover:scale-105 transition-transform"></button>
+                            <button onclick="setAccentColor('#4a4844')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-zinc-600 border border-white/40 hover:scale-105 transition-transform" title="Warm Graphite"></button>
+                            <button onclick="setAccentColor('#a36c50')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#a36c50] hover:scale-105 transition-transform" title="Clay"></button>
+                            <button onclick="setAccentColor('#6f7657')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#6f7657] hover:scale-105 transition-transform" title="Olive"></button>
+                            <button onclick="setAccentColor('#b8893b')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#b8893b] hover:scale-105 transition-transform" title="Ochre"></button>
+                            <button onclick="setAccentColor('#9a5f65')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#9a5f65] hover:scale-105 transition-transform" title="Rose"></button>
+                            <button onclick="setAccentColor('#7a6552')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#7a6552] hover:scale-105 transition-transform" title="Taupe"></button>
                             <div class="flex items-center gap-1.5 ml-1 border-l pl-2.5 border-obsidian-700">
                                 <label class="text-[11px] text-slate-400">Custom:</label>
                                 <input type="color" id="input-accentCustom" onchange="setAccentColor(this.value)" class="w-7 h-7 sm:w-8 sm:h-8 rounded cursor-pointer border border-obsidian-600 bg-transparent">
@@ -699,7 +751,7 @@
                 includePhoto: false,
                 photoUrl: '',
                 template: 'modern',
-                accentColor: '#4b5563',
+                accentColor: '#4a4844',
                 fontPairing: 'Inter',
                 density: 2,
                 experiences: [],
@@ -860,8 +912,8 @@
 
             document.getElementById('input-fontSelect').value = resumeData.fontPairing || 'Inter';
             document.getElementById('input-density').value = resumeData.density || 2;
-            document.getElementById('input-accentCustom').value = resumeData.accentColor || '#4b5563';
-            setAccentColor(resumeData.accentColor || '#4b5563', false);
+            document.getElementById('input-accentCustom').value = resumeData.accentColor || '#4a4844';
+            setAccentColor(resumeData.accentColor || '#4a4844', false);
             setFontPairing(resumeData.fontPairing || 'Inter', false);
             setDensity(resumeData.density || 2, false);
             setTemplate(resumeData.template || 'modern', false);
